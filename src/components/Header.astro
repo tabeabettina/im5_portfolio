@@ -1,0 +1,20 @@
+---
+// Kopfzeile: Logo links, Navigation rechts.
+// Verschwindet beim Runterscrollen und gleitet beim Hochscrollen wieder herein.
+import Logo from './Logo.astro';
+---
+<header class="top">
+  <Logo />
+  <nav><a href="/projekte/">Projekte</a><a href="/#about">Über mich</a><a href="#kontakt">Kontakt</a></nav>
+</header>
+
+<script>
+  const topbar = document.querySelector('.top');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - lastY;
+    if (Math.abs(d) < 4) return;
+    topbar.classList.toggle('is-hidden', d > 0 && y > topbar.offsetHeight * 2);
+    lastY = y;
+  }, { passive: true });
+</script>

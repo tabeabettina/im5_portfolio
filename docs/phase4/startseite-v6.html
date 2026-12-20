@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabea Ramisberger</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+:root {
+  --field: #E3E8E2;        /* Startton; wechselt je Projekt weich */
+  --ink: #22302F;         /* Tusche */
+  --ink-2: #55625F;       /* Sekundärtext */
+  --line: rgba(34,48,47,.35);
+  --accent: #22302F;      /* Akzent: dunkler Ton des Projekts, das gerade im Bild ist */
+  --gap: clamp(1rem, 2.2vw, 2rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--field); color: var(--ink); font-family: "Bricolage Grotesque", system-ui, sans-serif; font-optical-sizing: auto; font-size: 1.0625rem; line-height: 1.55; transition: background-color 1.4s ease, --accent 1.4s; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body { transition: none; } }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 0 var(--gap); }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; padding: 1.4rem 0; }
+.top { align-items: center; }
+.logo { display: block; width: 3rem; color: var(--ink); }
+.logo svg { display: block; width: 100%; height: auto; }
+
+.top nav a { margin-left: 1.5rem; text-decoration: none; color: var(--ink-2); }
+.top nav a:hover { color: var(--ink); }
+
+/* Einstieg */
+.intro { padding: clamp(3rem, 10vh, 7rem) 0 clamp(3rem, 8vh, 5rem); align-items: center; }
+.intro .text { grid-column: 1 / 9; position: relative; padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3.5vw, 3rem); align-self: center; }
+/* Sucher-Ecken aus Richtung A */
+.corner { position: absolute; width: 1.6rem; height: 1.6rem; border: 0 solid var(--ink); }
+.corner.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.corner.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.corner.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.corner.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+.intro .lead { font-size: clamp(1.35rem, 2.3vw, 2.1rem); line-height: 1.22; font-weight: 450; letter-spacing: -.012em; margin: 0; max-width: 26ch; }
+.intro .who { margin: 0 0 1.6rem; color: var(--ink-2); }
+.intro .who strong { color: var(--ink); font-weight: 600; }
+.intro h1 { font-size: clamp(2.8rem, 6.4vw, 5.8rem); line-height: 1; font-weight: 700; font-stretch: 82%; letter-spacing: -.025em; margin: 0 0 1.4rem; }
+.intro .offen { margin: 0; font-size: 1.1rem; max-width: 40ch; }
+
+/* Index */
+.index { grid-column: 9 / 13; align-self: center; }
+.index h2 { font-size: 1rem; font-weight: 600; margin: 0 0 .6rem; }
+.index ol { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+.index a { display: flex; justify-content: space-between; gap: 1rem; padding: .38rem 0; text-decoration: none; border-top: 1px solid var(--line); }
+.index li:last-child a { border-bottom: 1px solid var(--line); }
+.i-title { font-weight: 500; }
+.i-kat { color: var(--ink-2); font-size: .9rem; text-align: right; }
+.index a:hover .i-title { color: var(--accent); }
+
+/* Projekte im 12er-Raster, abwechselnd links/rechts */
+.project { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); padding: clamp(4rem, 12vh, 8rem) 0; scroll-margin-top: 1rem; align-items: start; }
+.project.left .media { grid-column: 1 / 9; }
+.project.left .p-body { grid-column: 9 / 13; }
+.project.right .media { grid-column: 5 / 13; grid-row: 1; }
+.project.right .p-body { grid-column: 1 / 5; grid-row: 1; }
+.project.small.right .media { grid-column: 6 / 12; }
+.media { margin: 0; }
+.ph { display: grid; place-items: end start; aspect-ratio: 16 / 9; padding: 1rem 1.2rem; text-decoration: none;
+  background:
+    linear-gradient(135deg, hsl(var(--h) 30% 70% / .9), hsl(calc(var(--h) + 25) 28% 48% / .9)); }
+.ph { background-size: cover !important; background-position: center !important; }
+.ph[style*="url"] .ph-label { display: none; }
+.ph-label { font-size: .9rem; color: #fff; }
+
+.p-kat { margin: 0 0 .5rem; color: var(--ink-2); font-size: .95rem; }
+.p-body h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1; font-weight: 700; font-stretch: 82%; letter-spacing: -.02em; margin: 0 0 1rem; }
+.p-text { margin: 0 0 1.4rem; max-width: 32ch; }
+dl { margin: 0 0 1.6rem; }
+dl div { padding: .5rem 0; border-top: 1px solid var(--line); }
+dl div:last-child { border-bottom: 1px solid var(--line); }
+dt { font-size: .85rem; color: var(--ink-2); }
+dd { margin: 0; font-weight: 500; }
+.more { font-weight: 600; text-decoration-color: var(--accent); text-underline-offset: .3em; text-decoration-thickness: 2px; }
+.more:hover { color: var(--accent); }
+
+.block-title { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 700; font-stretch: 82%; margin: 0 0 1.2rem; }
+.weitere { padding: clamp(3rem, 8vh, 5rem) 0; }
+.weitere > * { grid-column: 1 / 13; }
+.weitere ul { list-style: none; margin: 0; padding: 0; }
+.weitere li { display: grid; grid-template-columns: 2fr 1.2fr 1.4fr; gap: var(--gap); padding: .8rem 0; border-top: 1px solid var(--line); }
+.weitere li:last-child { border-bottom: 1px solid var(--line); }
+.w-title { font-weight: 600; } .w-meta { color: var(--ink-2); }
+.about { padding: clamp(3rem, 8vh, 5rem) 0 clamp(5rem, 12vh, 8rem); align-items: end; }
+.about .portrait { grid-column: 1 / 4; aspect-ratio: 4 / 5; --h: 150; }
+.about .text { grid-column: 5 / 11; }
+.about p { font-size: 1.3rem; line-height: 1.42; max-width: 40ch; margin: 0 0 1.2rem; }
+footer { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; padding: 2rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--ink-2); }
+footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
+footer .links { display: flex; gap: 1.5rem; }
+
+
+/* Lebendiges Farbfeld: weiche Farbflecken und Lichtpunkte hinter dem Inhalt */
+@property --c1 { syntax: "<color>"; inherits: true; initial-value: #E3E8E2; }
+@property --c2 { syntax: "<color>"; inherits: true; initial-value: #E3E8E2; }
+@property --c3 { syntax: "<color>"; inherits: true; initial-value: #E3E8E2; }
+@property --c4 { syntax: "<color>"; inherits: true; initial-value: #E3E8E2; }
+@property --fieldc { syntax: "<color>"; inherits: true; initial-value: #E3E8E2; }
+body { background: transparent; transition: none; }
+.field { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--fieldc);
+  transition: --fieldc 2.6s ease, --c1 2.4s ease, --c2 2.4s ease .45s, --c3 2.4s ease .9s, --c4 2.4s ease 1.3s; }
+.blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; will-change: transform; opacity: .9; }
+.b1 { background: radial-gradient(closest-side, var(--c1), transparent); left: -20vmax; top: -25vmax; animation: drift1 11s ease-in-out infinite alternate; }
+.b2 { background: radial-gradient(closest-side, var(--c2), transparent); right: -25vmax; top: 5vh; animation: drift2 13s ease-in-out infinite alternate; }
+.b3 { background: radial-gradient(closest-side, var(--c3), transparent); left: 10vw; bottom: -35vmax; animation: drift3 15s ease-in-out infinite alternate; }
+.b4 { background: radial-gradient(closest-side, var(--c4), transparent); width: 45vmax; height: 45vmax; left: 35vw; top: 20vh; animation: drift4 9s ease-in-out infinite alternate; }
+@keyframes drift1 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(14vw, 10vh) scale(1.15); } 100% { transform: translate(4vw, 22vh) scale(.95); } }
+@keyframes drift2 { 0% { transform: translate(0,0) scale(1.05); } 50% { transform: translate(-18vw, 14vh) scale(.9); } 100% { transform: translate(-6vw, -8vh) scale(1.1); } }
+@keyframes drift3 { 0% { transform: translate(0,0) scale(.95); } 50% { transform: translate(22vw, -12vh) scale(1.1); } 100% { transform: translate(-10vw, -20vh) scale(1); } }
+@keyframes drift4 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-20vw, 18vh) scale(1.25); } 100% { transform: translate(12vw, -6vh) scale(.85); } }
+/* Lichtpunkte: klein, hell, langsam schwebend */
+.spark { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,0)); opacity: 0; animation: float var(--d) ease-in-out infinite alternate, glow var(--g) ease-in-out infinite; animation-delay: var(--dl), var(--dl); }
+@keyframes float { from { transform: translate(0,0); } to { transform: translate(var(--x), var(--y)); } }
+@keyframes glow { 0%, 100% { opacity: .15; } 50% { opacity: .7; } }
+.cursor-light { position: absolute; left: 0; top: 0; width: 34vmax; height: 34vmax; margin: -17vmax 0 0 -17vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,.42), rgba(255,255,255,0)); opacity: 0; transition: opacity 1s; }
+@media (prefers-reduced-motion: reduce) { .blob, .spark { animation: none; } .spark { opacity: .35; } .field { transition: none; } .cursor-light { display: none; } }
+
+.project h2 { color: hsl(var(--h) 40% var(--hl)); }
+
+/* Einstieg Variante B: Projektliste daneben, schmaler, nur Titel */
+.intro .text { grid-column: 1 / 8; padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.2rem, 2.5vw, 2rem); }
+.index { grid-column: 9 / 13; }
+.i-kat { display: none; }
+.index a { padding: .3rem 0; font-size: .95rem; }
+.index h2 { font-size: .9rem; font-weight: 700; }
+/* Absicherung: Einstieg und Liste berühren sich nie */
+.intro .text { min-width: 0; }
+.intro h1 { font-size: clamp(2.6rem, 5.2vw, 5.6rem); }
+.index { min-width: 0; }
+/* Kopf und Fuss kleiner */
+.top { font-size: 1rem; }
+.top nav a { margin-left: 1.5rem; }
+.logo { width: 2.1rem; }
+footer { font-size: 1rem; }
+@media (max-width: 1024px) { .top, footer { font-size: .9rem; } .logo { width: 2rem; } .top nav a { margin-left: 1.25rem; } }
+/* Tablet und Handy: Projektliste weglassen, direkt mit dem ersten Projekt starten */
+@media (max-width: 767px) {
+  .index { display: none !important; }
+  .intro .text { grid-column: 1 / -1 !important; }
+  .intro { padding-bottom: 1rem; }
+}
+.br-tablet { display: none; }
+/* Ab 768 px: Rahmen so hoch wie die Projektliste, Text darin vertikal mittig */
+@media (min-width: 768px) {
+  .intro.grid { align-items: stretch; }
+  .intro.grid .text { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+  .intro.grid .index { align-self: center; }
+  /* Rahmen eng um den Text, damit mehr Luft zur Projektliste bleibt */
+  .intro.grid .text { justify-self: start; width: fit-content; max-width: 100%; }
+}
+/* Tablet (768–1024 px): Einstieg und Projektliste nebeneinander, Liste etwas schmaler */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .intro.grid .text { grid-column: 1 / 8 !important; grid-row: 1 !important; }
+  .intro.grid .index { grid-column: 8 / 13 !important; grid-row: 1 !important; margin-top: 0 !important; display: block !important; }
+  .intro h1 { font-size: clamp(2.2rem, 5.4vw, 3.4rem); }
+  .intro .lead { font-size: 1.15rem; }
+  .index a { font-size: .88rem; }
+  .br-tablet { display: inline; }
+}
+@media (max-width: 600px) {
+  .top { font-size: .8rem; padding: .6rem 0; }
+  .top nav a { margin-left: .9rem; }
+  .logo { width: 1.8rem; }
+  footer { font-size: .8rem; flex-direction: column; gap: .5rem; }
+  footer .links { gap: 1rem; }
+}
+/* Link zu allen Projekten */
+.alle { padding: clamp(2rem, 6vh, 4rem) 0 clamp(3rem, 8vh, 5rem); }
+.alle > * { grid-column: 1 / 13; }
+.alle-link { display: inline-flex; align-items: baseline; gap: 1rem; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 700; font-stretch: 82%; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; text-decoration-color: var(--line); transition: text-decoration-color .25s ease; }
+.alle-link:hover, .alle-link:focus-visible { text-decoration-color: var(--ink); }
+.alle-link span { font-size: 1rem; font-weight: 400; font-stretch: 100%; color: var(--ink-2); }
+
+/* Dezenter Verlauf: Petrol zu gedämpftem Altrosa, statisch */
+.intro h1, .about .block-title { width: fit-content; background: linear-gradient(100deg, hsl(190 28% 24%) 10%, hsl(335 22% 36%) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Hover: Projektliste rechts */
+.index a { position: relative; transition: padding-left .25s ease, background-color .25s ease; border-radius: 2px; }
+.index a::before { content: ""; position: absolute; left: .15rem; top: 50%; width: .4rem; height: .4rem; margin-top: -.2rem; border-radius: 50%; background: hsl(var(--h) 55% 45%); transform: scale(0); transition: transform .25s ease; }
+.index a:hover, .index a:focus-visible { padding-left: .9rem; background: hsl(var(--h) 60% 88% / .55); }
+.index a:hover::before, .index a:focus-visible::before { transform: scale(1); }
+.index a:hover .i-title { color: hsl(var(--h) 40% 28%); }
+/* Hover: Weitere Arbeiten */
+.weitere li { transition: padding-left .25s ease, background-color .25s ease; }
+.weitere li:hover { padding-left: .6rem; background: rgba(255,255,255,.35); }
+@media (prefers-reduced-motion: reduce) { .index a, .index a::before, .weitere li { transition: none; } }
+
+
+/* Kopfzeile: bleibt oben stehen, mattes Glas über dem Farbfeld, schmal, erscheint beim Hochscrollen */
+html { overflow-x: clip; }
+.top { position: sticky; top: 0; z-index: 20; padding: .7rem 0; transition: transform .35s ease; }
+/* Beim Runterscrollen verschwindet die Kopfzeile, beim Hochscrollen erscheint sie wieder */
+.top.is-hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .top { transition: none; } }
+.top::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; z-index: -1;
+  background: hsl(0 0% 100% / .38); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid rgba(34,48,47,.12); }
+
+
+/* Feinschliff: Text steht mittig neben dem Bild, damit unten keine leere Fläche bleibt */
+.project { align-items: center; }
+/* Feinschliff: weniger Abstand zwischen den Projekten */
+.project { padding: clamp(2.5rem, 8vh, 5rem) 0; }
+/* Feinschliff: Titel ist selbst ein Link zum Projekt */
+.p-link { color: inherit; text-decoration: none; text-underline-offset: .14em; text-decoration-thickness: 3px; }
+.p-link:hover, .p-link:focus-visible { text-decoration-line: underline; text-decoration-color: currentColor; }
+@media (hover: none) { .p-link { text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: hsl(var(--h) 30% 50% / .6); } }
+/* Sucher-Ecken gleiten beim Hover um das Projektbild, in der Projektfarbe */
+.media { position: relative; }
+.media::after { content: ""; position: absolute; inset: -14px; pointer-events: none; opacity: 0; transform: scale(1.04);
+  transition: opacity .3s ease, transform .35s ease; --c: hsl(var(--h) 45% 32%);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 26px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) left top / 2px 26px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 26px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 2px 26px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 26px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 2px 26px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 26px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 2px 26px no-repeat; }
+.project:hover .media::after, .media:focus-within::after { opacity: 1; transform: scale(1); }
+/* Rewind: beim Hover flackert das Bild wie ein zurückspulendes VHS-Band */
+#rewind .ph { position: relative; overflow: hidden; }
+#rewind .ph::before { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; mix-blend-mode: screen;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, transparent 42%, rgba(255,255,255,.45) 50%, transparent 58%);
+  background-size: 100% 100%, 100% 260%; }
+#rewind .ph:hover { filter: saturate(1.35) hue-rotate(-6deg) contrast(1.05); }
+#rewind .ph:hover::before { opacity: 1; animation: vhs-track 3.2s steps(40) infinite; }
+#rewind .ph::after { content: ""; position: absolute; inset: 0; background: inherit; opacity: 0; pointer-events: none;
+  filter: hue-rotate(35deg) saturate(1.7) contrast(1.1); clip-path: inset(0 0 100% 0); }
+#rewind .ph:hover::after { opacity: 1; animation: vhs-tear 2.8s steps(1) infinite; }
+@keyframes vhs-tear {
+  0%   { clip-path: inset(14% 0 80% 0); transform: translateX(-7px); }
+  6%   { clip-path: inset(58% 0 36% 0); transform: translateX(5px); }
+  12%  { clip-path: inset(0 0 100% 0); transform: none; }
+  33%  { clip-path: inset(73% 0 21% 0); transform: translateX(-4px); }
+  37%  { clip-path: inset(31% 0 66% 0); transform: translateX(9px); }
+  42%  { clip-path: inset(0 0 100% 0); transform: none; }
+  68%  { clip-path: inset(85% 0 9% 0); transform: translateX(-6px); }
+  72%  { clip-path: inset(46% 0 50% 0); transform: translateX(3px); }
+  77%  { clip-path: inset(0 0 100% 0); transform: none; }
+  100% { clip-path: inset(0 0 100% 0); transform: none; } }
+@keyframes vhs-track { from { background-position: 0 0, 0 0%; } to { background-position: 0 0, 0 100%; } }
+@media (prefers-reduced-motion: reduce) { .media::after { transition: none; } #rewind .ph:hover::before, #rewind .ph:hover::after { animation: none; } }
+
+@media (max-width: 860px) {
+  .intro .text, .index, .project .media, .project .p-body, .about .portrait, .about .text { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .index { margin-top: 3rem; }
+  .p-body { margin-top: 1.5rem; }
+  .about .portrait { max-width: 14rem; margin-bottom: 1.5rem; }
+  .weitere li { grid-template-columns: 1fr; gap: .1rem; }
+}
+</style>
+</head>
+<body>
+<div class="field" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="spark" style="width:12px;height:12px;left:22vw;top:53vh;--x:23px;--y:-78px;--d:6s;--g:9s;--dl:-1s"></span><span class="spark" style="width:12px;height:12px;left:77vw;top:10vh;--x:56px;--y:39px;--d:7s;--g:5s;--dl:-1s"></span><span class="spark" style="width:14px;height:14px;left:56vw;top:11vh;--x:-30px;--y:-67px;--d:10s;--g:8s;--dl:-0s"></span><span class="spark" style="width:18px;height:18px;left:18vw;top:31vh;--x:20px;--y:-75px;--d:10s;--g:9s;--dl:-6s"></span><span class="spark" style="width:8px;height:8px;left:31vw;top:8vh;--x:11px;--y:-56px;--d:8s;--g:8s;--dl:-2s"></span><span class="spark" style="width:18px;height:18px;left:18vw;top:76vh;--x:-21px;--y:-44px;--d:6s;--g:9s;--dl:-9s"></span><span class="spark" style="width:22px;height:22px;left:27vw;top:50vh;--x:-48px;--y:-74px;--d:10s;--g:5s;--dl:-9s"></span><span class="spark" style="width:10px;height:10px;left:66vw;top:90vh;--x:8px;--y:19px;--d:8s;--g:8s;--dl:-9s"></span><span class="spark" style="width:14px;height:14px;left:49vw;top:41vh;--x:-29px;--y:-44px;--d:11s;--g:6s;--dl:-1s"></span><span class="spark" style="width:18px;height:18px;left:41vw;top:70vh;--x:3px;--y:-3px;--d:11s;--g:8s;--dl:-4s"></span><span class="spark" style="width:18px;height:18px;left:12vw;top:18vh;--x:5px;--y:17px;--d:7s;--g:7s;--dl:-2s"></span><span class="spark" style="width:14px;height:14px;left:56vw;top:8vh;--x:25px;--y:-71px;--d:10s;--g:9s;--dl:-12s"></span><span class="cursor-light"></span></div>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 841 924" role="img" aria-label="Tabea Ramisberger"><defs><clipPath id="tclip"><rect x="-100" y="-100" width="3000" height="1008"/></clipPath></defs><g fill="currentColor"><path clip-path="url(#tclip)" transform="translate(0 987.0) scale(1 -1)" d="M132.5491211116314 0V660H272.2472973763943V0ZM8.360332027077675 543.9678881913424V660H395.83612552285194V543.9678881913424Z"/><path transform="translate(377.7 660) scale(1 -1)" d="M28.96098144352436 0V660H223.22215089201927Q259.87577882409096 660 292.5726355165243 652.3566516116261Q325.2694922089577 644.7133032232523 351.97628908604383 628.8633117675781Q378.68308596313 613.013320311904 398.34315188229084 589.9666430652142Q418.0032178014517 566.9199658185244 428.68990237265825 535.6599853485823Q439.3765869438648 504.4000048786402 439.3765869438648 465.04673095047474Q439.3765869438648 432.8668310493231 430.91321658343077 404.1335156187415Q422.4498462229967 375.40020018815994 403.84640750288963 352.7435070723295Q385.24296878278255 330.0868139564991 356.57267947494984 314.7368225008249Q327.9023901671171 299.38683104515076 287.64857180416584 293.81355956196785V285.4536181539297Q341.1286011040211 283.24692137539387 369.8921130672097 264.11033567786217Q398.65562503039837 244.97374998033047 411.9758764952421 212.5804931372404Q425.29612796008587 180.18723629415035 431.93632815778255 136.67385981976986L455.15693117678165 0H307.51195316016674L292.3513476997614 118.44097162783146Q288.3245508223772 151.8076342344284 280.66758182644844 177.58755367994308Q273.0106128305197 203.36747312545776 255.60681521892548 217.97073851525784Q238.20301760733128 232.5740039050579 203.71576417982578 233.17396484315395H168.65915770828724V0ZM168.65915770828724 332.3267211765051H205.7887353748083Q251.75680422782898 332.3267211765051 274.6442212238908 358.9601684436202Q297.5316382199526 385.5936157107353 297.5316382199526 443.09370116889477Q297.5316382199526 497.88066406548023 277.2075598463416 522.4576452672482Q256.88348147273064 547.0346264690161 214.15541261434555 547.0346264690161H168.65915770828724Z"/></g></svg></a>
+    <nav><a href="alle-projekte.html">Projekte</a><a href="#about">Über mich</a><a href="#kontakt">Kontakt</a></nav>
+  </header>
+
+  <section class="intro grid" data-tint="#E3E8E2">
+    <div class="text">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <h1>Hey, ich bin<br class="br-tablet"> Tabea.</h1>
+      <p class="lead">Ob durch die Linse oder auf dem Bildschirm – ich entdecke gerne neue Wege, Ideen zu gestalten.</p>
+    </div>
+    <nav class="index" aria-label="Projekt-Index">
+      <h2>Ausgewählte Projekte</h2>
+      <ol><li><a href="#ehc-arosa" style="--h:214"><span class="i-title">EHC Arosa</span><span class="i-kat">Livestream</span></a></li>
+<li><a href="#medienmacher" style="--h:46"><span class="i-title">Medienmacher:innen</span><span class="i-kat">TV-Sendung</span></a></li>
+<li><a href="#basteln-auf-rumantsch" style="--h:6"><span class="i-title">Basteln auf Rumantsch</span><span class="i-kat">Videoserie</span></a></li>
+<li><a href="#esc-behind-the-scenes" style="--h:334"><span class="i-title">ESC behind the Scenes</span><span class="i-kat">Dokumentarfilm</span></a></li>
+<li><a href="#careers-and-beers" style="--h:150"><span class="i-title">Careers &amp; Beers</span><span class="i-kat">Event und Aftermovie</span></a></li>
+<li><a href="#arbeit-fuer-die-ewigkeit" style="--h:28"><span class="i-title">Arbeit für die Ewigkeit</span><span class="i-kat">Reportage</span></a></li>
+<li><a href="#rewind" style="--h:272"><span class="i-title">Rewind</span><span class="i-kat">3D Motion Design</span></a></li>
+<li><a href="#medicine-meets-media" style="--h:312"><span class="i-title">Medicine meets Media</span><span class="i-kat">Event-Technik</span></a></li></ol>
+    </nav>
+  </section>
+
+  <main id="projekte">
+    
+<article class="project left" id="ehc-arosa" data-tint="hsl(214 45% 87%)" data-accent="hsl(214 55% 27%)" data-hue="214" style="--h:214;--hl:29.5%">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="EHC Arosa ansehen" style="--h:214;background-image:url(../../_entwurf-bilder/ehc-arosa.jpg)">
+      <span class="ph-label">Video-Loop EHC Arosa, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">Livestream, 2026/27</p>
+    <h2><a class="p-link" href="#">EHC Arosa</a></h2>
+    <p class="p-text">Livestreams der Heimspiele: in der Regie entscheiden, welches Bild live geht, und das Team in Echtzeit führen.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>EHC Arosa, Skysports</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Regie und Kamera</dd></div>
+      <div><dt>Umfang</dt><dd>22 Spiele, 4 Kameras</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="project right" id="medienmacher" data-tint="hsl(46 45% 87%)" data-accent="hsl(46 55% 27%)" data-hue="46" style="--h:46;--hl:30.0%">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="Medienmacher:innen ansehen" style="--h:46;background-image:url(../../_entwurf-bilder/medienmacher.jpg)">
+      <span class="ph-label">Video-Loop Medienmacher:innen, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">TV-Sendung, 2026</p>
+    <h2><a class="p-link" href="#">Medienmacher:innen</a></h2>
+    <p class="p-text">Eine TV-Sendung, mit Somedia von der ersten Idee bis zur Ausstrahlung auf TV Südostschweiz entwickelt.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>Somedia</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Konzept, Kamera und Visuals</dd></div>
+      <div><dt>Umfang</dt><dd>9 Folgen, je ca. 7 Min.</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="project left" id="basteln-auf-rumantsch" data-tint="hsl(6 45% 87%)" data-accent="hsl(6 55% 27%)" data-hue="6" style="--h:6;--hl:28.5%">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="Basteln auf Rumantsch ansehen" style="--h:6;background-image:url(../../_entwurf-bilder/basteln-auf-rumantsch.jpg)">
+      <span class="ph-label">Video-Loop Basteln auf Rumantsch, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">Videoserie, 2026</p>
+    <h2><a class="p-link" href="#">Basteln auf Rumantsch</a></h2>
+    <p class="p-text">Drei kurze Videos, die Rätoromanisch beim gemeinsamen Basteln spielerisch vermitteln.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>RTR</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Setdesign, Kamera, Regie, Schnitt</dd></div>
+      <div><dt>Umfang</dt><dd>3 Folgen, je 5 Min.</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="project right" id="esc-behind-the-scenes" data-tint="hsl(334 45% 87%)" data-accent="hsl(334 55% 27%)" data-hue="334" style="--h:334;--hl:28.5%">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="ESC behind the Scenes ansehen" style="--h:334;background-image:url(../../_entwurf-bilder/esc-behind-the-scenes.jpg)">
+      <span class="ph-label">Video-Loop ESC behind the Scenes, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">Dokumentarfilm, 2025</p>
+    <h2><a class="p-link" href="#">ESC behind the Scenes</a></h2>
+    <p class="p-text">Hinter den Kulissen des Livestreams vom Turquoise Carpet am Eurovision Song Contest.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>FHGR</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Planung, Kamera, Schnitt</dd></div>
+      <div><dt>Umfang</dt><dd>13 Min.</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="project left" id="careers-and-beers" data-tint="hsl(150 45% 87%)" data-accent="hsl(150 55% 27%)" data-hue="150" style="--h:150;--hl:29.5%">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="Careers &amp; Beers ansehen" style="--h:150;background-image:url(../../_entwurf-bilder/careers-and-beers.jpg)">
+      <span class="ph-label">Video-Loop Careers &amp; Beers, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">Event und Aftermovie, 2026</p>
+    <h2><a class="p-link" href="#">Careers &amp; Beers</a></h2>
+    <p class="p-text">Ein Networking-Abend für 100 Studierende und 25 Unternehmen, inszeniert und technisch betreut.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>FHGR</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Inszenierung, Technik, Tonregie</dd></div>
+      <div><dt>Umfang</dt><dd>Aftermovie 3 Min.</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="project right" id="arbeit-fuer-die-ewigkeit" data-tint="hsl(28 45% 87%)" data-accent="hsl(28 55% 27%)" data-hue="28" style="--h:28;--hl:29.5%">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="Arbeit für die Ewigkeit ansehen" style="--h:28;background-image:url(../../_entwurf-bilder/arbeit-fuer-die-ewigkeit.jpg)">
+      <span class="ph-label">Video-Loop Arbeit für die Ewigkeit, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">Reportage, 2025</p>
+    <h2><a class="p-link" href="#">Arbeit für die Ewigkeit</a></h2>
+    <p class="p-text">Eine Reportage über das Handwerk der Goldschmiede.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>Modul Audiovisuelles Erzählen</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Kamera, Ton, Schnitt</dd></div>
+      <div><dt>Umfang</dt><dd>5 Min.</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="project left small" id="rewind" data-tint="hsl(272 45% 87%)" data-accent="hsl(272 55% 27%)" data-hue="272" style="--h:272;--hl:28.0%">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="Rewind ansehen" style="--h:272;background-image:url(../../_entwurf-bilder/rewind.jpg)">
+      <span class="ph-label">Video-Loop Rewind, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">3D Motion Design, 2026</p>
+    <h2><a class="p-link" href="#">Rewind</a></h2>
+    <p class="p-text">Ein Intro für eine fiktive TV-Sendung, inspiriert von 80er-Musik und analogen Medien.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>Eigenes Projekt</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Konzept, Umsetzung, Schnitt</dd></div>
+      <div><dt>Umfang</dt><dd>20 Sek.</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="project right" id="medicine-meets-media" data-tint="hsl(312 45% 87%)" data-accent="hsl(312 55% 27%)" data-hue="312" style="--h:312;--hl:28.5%">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="Medicine meets Media ansehen" style="--h:312;background-image:url(../../_entwurf-bilder/medicine-meets-media.jpg)">
+      <span class="ph-label">Video-Loop Medicine meets Media, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">Event-Technik, 2025</p>
+    <h2><a class="p-link" href="#">Medicine meets Media</a></h2>
+    <p class="p-text">Die Veranstaltungstechnik der Sommertagung der Schweizerischen Gesellschaft für Rechtsmedizin.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>SGRM</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Technikleitung, Tonregie</dd></div>
+      <div><dt>Umfang</dt><dd>4 Räume, 31 Referierende</dd></div>
+    </dl>
+  </div>
+</article>
+    <section class="alle grid" data-tint="#E3E8E2"><div><a class="alle-link" href="alle-projekte.html">Alle Projekte ansehen</a></div></section>
+    <section class="about grid" id="about" data-tint="#E3E8E2">
+      <div class="portrait ph"><span class="ph-label">Porträt, Platzhalter 4:5</span></div>
+      <div class="text">
+        <h2 class="block-title">Kurz zu mir</h2>
+        <p>Ich studiere Multimedia Production an der FHGR. Am liebsten stehe ich hinter der Kamera und entwickle beim Schneiden aus einzelnen Aufnahmen eine Geschichte.</p>
+        <a class="more" href="#">Mehr über mich</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt">
+    <span>Tabea Ramisberger</span>
+    <span class="links"><a href="#">E-Mail</a><a href="#">LinkedIn</a><a href="#">Impressum</a></span>
+  </footer>
+</div>
+<script>
+// Farbfeld: jedes Projekt färbt die Flecken nacheinander um (gestaffelt = organischer Übergang).
+// Ein Fleck nimmt schon den Ton des nächsten Projekts auf, so fliessen die Farben ineinander.
+const field = document.querySelector('.field');
+const hues = [214, 46, 6, 334, 150, 28, 272, 312];
+const set = c => { for (const k in c) field.style.setProperty(k, c[k]); document.body.style.setProperty('--accent', c.accent); };
+const neutral = { '--fieldc': '#E6EAE4', '--c1': 'hsl(46 70% 84%)', '--c2': 'hsl(214 65% 86%)', '--c3': 'hsl(334 60% 87%)', '--c4': 'hsl(150 55% 86%)', accent: '#22302F' };
+function projectColors(i) {
+  const h = hues[i], n = hues[(i + 1) % hues.length];
+  return { '--fieldc': `hsl(${h} 45% 87%)`, '--c1': `hsl(${h} 72% 74%)`, '--c2': `hsl(${h + 22} 68% 78%)`,
+           '--c3': `hsl(${n} 60% 80%)`, '--c4': `hsl(${h - 18} 75% 82%)`, accent: `hsl(${h} 55% 27%)` };
+}
+set(neutral);
+const sections = [...document.querySelectorAll('[data-tint]')];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const i = [...document.querySelectorAll('.project')].indexOf(en.target);
+    set(i >= 0 ? projectColors(i) : neutral);
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+sections.forEach(s => io.observe(s));
+// Lichtpunkte einblenden
+document.querySelectorAll('.spark').forEach(s => s.style.opacity = '');
+// Weiches Licht folgt der Maus, mit Verzögerung (nur mit Maus, nicht bei reduzierter Bewegung)
+const light = document.querySelector('.cursor-light');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!calm && matchMedia('(pointer: fine)').matches) {
+  let tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty;
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; light.style.opacity = 1; });
+  (function loop() { x += (tx - x) * .06; y += (ty - y) * .06; light.style.transform = `translate(${x}px, ${y}px)`; requestAnimationFrame(loop); })();
+}
+
+// Kopfzeile: beim Runterscrollen ausblenden, beim Hochscrollen wieder zeigen
+const topbar = document.querySelector('.top');
+let lastY = scrollY;
+addEventListener('scroll', () => {
+  const y = scrollY, d = y - lastY;
+  if (Math.abs(d) < 4) return;
+  topbar.classList.toggle('is-hidden', d > 0 && y > topbar.offsetHeight * 2);
+  lastY = y;
+}, { passive: true });
+
+// Entwurf: Links zu Seiten, die erst in Phase 5 entstehen, bewirken noch nichts
+document.querySelectorAll('.ph, .p-link, .alle-link, .about .more, .top nav a[href="alle-projekte.html"]').forEach(a => {
+  a.title = 'Seite folgt in Phase 5';
+  a.addEventListener('click', e => e.preventDefault());
+});
+</script>
+</body>
+</html>

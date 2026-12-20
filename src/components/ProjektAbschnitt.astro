@@ -1,0 +1,34 @@
+---
+// Ein Projekt auf der Startseite: Bild (später Video-Loop) und Text, abwechselnd links und rechts.
+import type { CollectionEntry } from 'astro:content';
+interface Props { projekt: CollectionEntry<'projekte'>; seite: 'left' | 'right' }
+const { projekt, seite } = Astro.props;
+const p = projekt.data;
+const h = p.farbton;
+const href = `/projekte/${projekt.id}/`;
+const bild = p.vorschau ? `;background-image:url(${p.vorschau})` : '';
+---
+<article
+  class:list={['project', seite, { small: p.klein }]}
+  id={projekt.id}
+  data-tint={`hsl(${h} 45% 87%)`}
+  data-accent={`hsl(${h} 55% 27%)`}
+  data-hue={h}
+  style={`--h:${h};--hl:${p.titelHelligkeit}`}
+>
+  <figure class="media">
+    <a class="ph" href={href} aria-label={`${p.titel} ansehen`} style={`--h:${h}${bild}`}>
+      <span class="ph-label">Video-Loop {p.titel}, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">{p.kategorie}, {p.jahr}</p>
+    <h2><a class="p-link" href={href}>{p.titel}</a></h2>
+    <p class="p-text">{p.kurztext}</p>
+    <dl>
+      <div><dt>Partner</dt><dd>{p.partner}</dd></div>
+      <div><dt>Meine Rolle</dt><dd>{p.rolle}</dd></div>
+      <div><dt>Umfang</dt><dd>{p.umfang}</dd></div>
+    </dl>
+  </div>
+</article>

@@ -1,0 +1,16 @@
+# Entwurfsbilder: nur lokal, bis Rechte und finale Exporte geklärt sind
+_entwurf-bilder/
+public/entwurf/
+
+# Astro / Node (ab Phase 5)
+node_modules/
+dist/
+.astro/
+
+# Vorschaubilder aus dem Chat mit Claude (nur zur Abstimmung, gehören nicht zur Website)
+Claude outputs/
+
+# Systemdateien
+.DS_Store
+Thumbs.db
+desktop.ini

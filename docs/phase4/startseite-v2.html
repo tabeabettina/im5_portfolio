@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabea Ramisberger</title>
+<style>
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+:root {
+  --field: #E3E8E2;        /* Startton; wechselt je Projekt weich */
+  --ink: #22302F;         /* Tusche */
+  --ink-2: #55625F;       /* Sekundärtext */
+  --line: rgba(34,48,47,.35);
+  --neubau: #C2392C;      /* Akzent für Links und Hover */
+  --gap: clamp(1rem, 2.2vw, 2rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--field); color: var(--ink); font-family: "Bricolage Grotesque", system-ui, sans-serif; font-optical-sizing: auto; font-size: 1.0625rem; line-height: 1.55; transition: background-color 1.4s ease; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body { transition: none; } }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--neubau); outline-offset: 4px; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 0 var(--gap); }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; padding: 1.4rem 0; }
+.top { align-items: center; }
+.logo { display: block; width: 3.1rem; color: var(--ink); }
+.logo svg { display: block; width: 100%; height: auto; }
+.logo:hover { color: var(--neubau); }
+.top nav a { margin-left: 1.5rem; text-decoration: none; color: var(--ink-2); }
+.top nav a:hover { color: var(--ink); }
+
+/* Einstieg */
+.intro { padding: clamp(4rem, 13vh, 9rem) 0 clamp(3rem, 8vh, 5rem); align-items: end; }
+.intro .text { grid-column: 1 / 9; }
+.intro .who { margin: 0 0 1.6rem; color: var(--ink-2); }
+.intro .who strong { color: var(--ink); font-weight: 600; }
+.intro h1 { font-size: clamp(2.2rem, 4.8vw, 4.4rem); line-height: 1.04; font-weight: 560; letter-spacing: -.026em; margin: 0; max-width: 19ch; }
+.intro .offen { margin: 0; font-size: 1.1rem; max-width: 40ch; }
+
+/* Index */
+.index { grid-column: 9 / 13; align-self: end; }
+.index h2 { font-size: 1rem; font-weight: 600; margin: 0 0 .6rem; }
+.index ol { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+.index a { display: flex; justify-content: space-between; gap: 1rem; padding: .38rem 0; text-decoration: none; border-top: 1px solid var(--line); }
+.index li:last-child a { border-bottom: 1px solid var(--line); }
+.i-title { font-weight: 500; }
+.i-kat { color: var(--ink-2); font-size: .9rem; text-align: right; }
+.index a:hover .i-title { color: var(--neubau); }
+
+/* Projekte im 12er-Raster, abwechselnd links/rechts */
+.project { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); padding: clamp(4rem, 12vh, 8rem) 0; scroll-margin-top: 1rem; align-items: start; }
+.project.left .media { grid-column: 1 / 9; }
+.project.left .p-body { grid-column: 9 / 13; }
+.project.right .media { grid-column: 5 / 13; grid-row: 1; }
+.project.right .p-body { grid-column: 1 / 5; grid-row: 1; }
+.project.small.right .media { grid-column: 6 / 12; }
+.media { margin: 0; }
+.ph { display: grid; place-items: end start; aspect-ratio: 16 / 9; padding: 1rem 1.2rem; text-decoration: none;
+  background:
+    linear-gradient(135deg, hsl(var(--h) 30% 70% / .9), hsl(calc(var(--h) + 25) 28% 48% / .9)); }
+.ph-label { font-size: .9rem; color: #fff; }
+
+.p-kat { margin: 0 0 .5rem; color: var(--ink-2); font-size: .95rem; }
+.p-body h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1; font-weight: 700; font-stretch: 82%; letter-spacing: -.02em; margin: 0 0 1rem; }
+.p-text { margin: 0 0 1.4rem; max-width: 32ch; }
+dl { margin: 0 0 1.6rem; }
+dl div { padding: .5rem 0; border-top: 1px solid var(--line); }
+dl div:last-child { border-bottom: 1px solid var(--line); }
+dt { font-size: .85rem; color: var(--ink-2); }
+dd { margin: 0; font-weight: 500; }
+.more { font-weight: 600; text-decoration-color: var(--neubau); text-underline-offset: .3em; text-decoration-thickness: 2px; }
+.more:hover { color: var(--neubau); }
+
+.block-title { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 700; font-stretch: 82%; margin: 0 0 1.2rem; }
+.weitere { padding: clamp(3rem, 8vh, 5rem) 0; }
+.weitere > * { grid-column: 1 / 13; }
+.weitere ul { list-style: none; margin: 0; padding: 0; }
+.weitere li { display: grid; grid-template-columns: 2fr 1.2fr 1.4fr; gap: var(--gap); padding: .8rem 0; border-top: 1px solid var(--line); }
+.weitere li:last-child { border-bottom: 1px solid var(--line); }
+.w-title { font-weight: 600; } .w-meta { color: var(--ink-2); }
+.about { padding: clamp(3rem, 8vh, 5rem) 0 clamp(5rem, 12vh, 8rem); align-items: end; }
+.about .portrait { grid-column: 1 / 4; aspect-ratio: 4 / 5; --h: 150; }
+.about .text { grid-column: 5 / 11; }
+.about p { font-size: 1.3rem; line-height: 1.42; max-width: 40ch; margin: 0 0 1.2rem; }
+footer { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; padding: 2rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--ink-2); }
+footer a { text-decoration: none; } footer a:hover { color: var(--neubau); }
+footer .links { display: flex; gap: 1.5rem; }
+
+@media (max-width: 860px) {
+  .intro .text, .index, .project .media, .project .p-body, .about .portrait, .about .text { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .index { margin-top: 3rem; }
+  .p-body { margin-top: 1.5rem; }
+  .about .portrait { max-width: 14rem; margin-bottom: 1.5rem; }
+  .weitere li { grid-template-columns: 1fr; gap: .1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 -8 814 1017" role="img" aria-label="Tabea Ramisberger"><g fill="currentColor"><path transform="translate(0 1001.0) scale(1 -1)" d="M179.69243042171001 0V660H258.8885847181082V0ZM12.87462268024683 589.4840294197202V660H425.6370549350977V589.4840294197202Z"/><path transform="translate(329.2 660) scale(1 -1)" d="M48.45171643048525 0V660H237.39481030404568Q278.75870825350285 660 313.8936344012618 651.9830025024712Q349.02856054902077 643.9660050049424 376.8445145897567 627.7216796875Q404.6604686304927 611.4773543700576 424.20911682397127 587.9446989744902Q443.75776501744986 564.4120435789227 454.01509161666036 533.4133831784129Q464.27241821587086 502.4147227779031 464.27241821587086 464.2007271721959Q464.27241821587086 434.40934851020575 456.15474481508136 405.23869183287024Q448.03707141429186 376.06803515553474 428.8447512239218 352.2003883048892Q409.6524310335517 328.33274145424366 376.51885242015123 312.58841613680124Q343.3852738067508 296.8440908193588 293.782786257565 293.47605200111866V285.90805407613516Q343.60945434868336 282.9460758045316 373.96574786677957 266.0824172347784Q404.3220413848758 249.21875866502523 422.0919693633914 217.16014587134123Q439.861897341907 185.10153307765722 451.2791400179267 135.1956849321723L481.67840979248285 0H397.4621907994151L374.07293079048395 121.30833361297846Q366.90233118087053 157.03156298398972 353.24610693752766 186.84809252619743Q339.5898826941848 216.66462206840515 311.59307593107224 234.61618395894766Q283.5962691679597 252.56774584949017 232.58391467481852 252.63708337396383H127.64787072688341V0ZM127.64787072688341 319.11025085300207H221.25671472400427Q300.9635161161423 319.11025085300207 341.56722516193986 352.0501657091081Q382.17093420773745 384.99008056521416 382.17093420773745 454.87987487763166Q382.17093420773745 523.2263262942433 344.36956122145057 557.0138645023108Q306.5681882351637 590.8014027103782 230.07743701338768 590.8014027103782H127.64787072688341Z"/></g></svg></a>
+    <nav><a href="#projekte">Projekte</a><a href="#about">Über mich</a><a href="#kontakt">Kontakt</a></nav>
+  </header>
+
+  <section class="intro grid" data-tint="#E3E8E2">
+    <div class="text">
+      <h1>Ich produziere Bewegtbild für Kommunikation – von der Idee bis zum Schnitt.</h1>
+    </div>
+    <nav class="index" aria-label="Projekt-Index">
+      <h2>Ausgewählte Projekte</h2>
+      <ol><li><a href="#medienmacher"><span class="i-title">Medienmacher:innen</span><span class="i-kat">TV-Sendung</span></a></li>
+<li><a href="#ehc-arosa"><span class="i-title">EHC Arosa</span><span class="i-kat">Livestream</span></a></li>
+<li><a href="#basteln-auf-rumantsch"><span class="i-title">Basteln auf Rumantsch</span><span class="i-kat">Videoserie</span></a></li>
+<li><a href="#esc-behind-the-scenes"><span class="i-title">ESC behind the Scenes</span><span class="i-kat">Dokumentarfilm</span></a></li>
+<li><a href="#careers-and-beers"><span class="i-title">Careers &amp; Beers</span><span class="i-kat">Event und Aftermovie</span></a></li>
+<li><a href="#arbeit-fuer-die-ewigkeit"><span class="i-title">Arbeit für die Ewigkeit</span><span class="i-kat">Reportage</span></a></li>
+<li><a href="#rewind"><span class="i-title">Rewind</span><span class="i-kat">3D Motion Design</span></a></li>
+<li><a href="#medicine-meets-media"><span class="i-title">Medicine meets Media</span><span class="i-kat">Event-Technik</span></a></li></ol>
+    </nav>
+  </section>
+
+  <main id="projekte">
+    
+<article class="project left" id="medienmacher" data-tint="#E5E0EC">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="Medienmacher:innen ansehen" style="--h:262">
+      <span class="ph-label">Video-Loop Medienmacher:innen, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">TV-Sendung, 2026</p>
+    <h2>Medienmacher:innen</h2>
+    <p class="p-text">Eine TV-Sendung, mit Somedia von der ersten Idee bis zur Ausstrahlung auf TV Südostschweiz entwickelt.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>Somedia</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Konzept, Kamera und Visuals</dd></div>
+      <div><dt>Umfang</dt><dd>9 Folgen, je ca. 7 Min.</dd></div>
+    </dl>
+    <a class="more" href="#">Zum Projekt</a>
+  </div>
+</article>
+
+<article class="project right" id="ehc-arosa" data-tint="#DCE6EE">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="EHC Arosa ansehen" style="--h:205">
+      <span class="ph-label">Video-Loop EHC Arosa, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">Livestream, 2026/27</p>
+    <h2>EHC Arosa</h2>
+    <p class="p-text">Livestreams der Heimspiele: in der Regie entscheiden, welches Bild live geht, und das Team in Echtzeit führen.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>EHC Arosa, Skysports</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Regie und Kamera</dd></div>
+      <div><dt>Umfang</dt><dd>22 Spiele, 4 Kameras</dd></div>
+    </dl>
+    <a class="more" href="#">Zum Projekt</a>
+  </div>
+</article>
+
+<article class="project left" id="basteln-auf-rumantsch" data-tint="#ECE5D3">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="Basteln auf Rumantsch ansehen" style="--h:42">
+      <span class="ph-label">Video-Loop Basteln auf Rumantsch, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">Videoserie, 2026</p>
+    <h2>Basteln auf Rumantsch</h2>
+    <p class="p-text">Drei kurze Videos, die Rätoromanisch beim gemeinsamen Basteln spielerisch vermitteln.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>RTR</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Setdesign, Kamera, Regie, Schnitt</dd></div>
+      <div><dt>Umfang</dt><dd>3 Folgen, je 5 Min.</dd></div>
+    </dl>
+    <a class="more" href="#">Zum Projekt</a>
+  </div>
+</article>
+
+<article class="project right" id="esc-behind-the-scenes" data-tint="#D7EAE5">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="ESC behind the Scenes ansehen" style="--h:168">
+      <span class="ph-label">Video-Loop ESC behind the Scenes, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">Dokumentarfilm, 2025</p>
+    <h2>ESC behind the Scenes</h2>
+    <p class="p-text">Hinter den Kulissen des Livestreams vom Turquoise Carpet am Eurovision Song Contest.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>FHGR</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Planung, Kamera, Schnitt</dd></div>
+      <div><dt>Umfang</dt><dd>13 Min.</dd></div>
+    </dl>
+    <a class="more" href="#">Zum Projekt</a>
+  </div>
+</article>
+
+<article class="project left" id="careers-and-beers" data-tint="#EEDFD6">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="Careers &amp; Beers ansehen" style="--h:22">
+      <span class="ph-label">Video-Loop Careers &amp; Beers, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">Event und Aftermovie, 2026</p>
+    <h2>Careers &amp; Beers</h2>
+    <p class="p-text">Ein Networking-Abend für 100 Studierende und 25 Unternehmen, inszeniert und technisch betreut.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>FHGR</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Inszenierung, Technik, Tonregie</dd></div>
+      <div><dt>Umfang</dt><dd>Aftermovie 3 Min.</dd></div>
+    </dl>
+    <a class="more" href="#">Zum Projekt</a>
+  </div>
+</article>
+
+<article class="project right" id="arbeit-fuer-die-ewigkeit" data-tint="#EBE4C8">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="Arbeit für die Ewigkeit ansehen" style="--h:50">
+      <span class="ph-label">Video-Loop Arbeit für die Ewigkeit, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">Reportage, 2025</p>
+    <h2>Arbeit für die Ewigkeit</h2>
+    <p class="p-text">Eine Reportage über das Handwerk der Goldschmiede.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>Modul Audiovisuelles Erzählen</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Kamera, Ton, Schnitt</dd></div>
+      <div><dt>Umfang</dt><dd>5 Min.</dd></div>
+    </dl>
+    <a class="more" href="#">Zum Projekt</a>
+  </div>
+</article>
+
+<article class="project left small" id="rewind" data-tint="#EEDDE9">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="Rewind ansehen" style="--h:320">
+      <span class="ph-label">Video-Loop Rewind, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">3D Motion Design, 2026</p>
+    <h2>Rewind</h2>
+    <p class="p-text">Ein Intro für eine fiktive TV-Sendung, inspiriert von 80er-Musik und analogen Medien.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>Eigenes Projekt</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Konzept, Umsetzung, Schnitt</dd></div>
+      <div><dt>Umfang</dt><dd>20 Sek.</dd></div>
+    </dl>
+    <a class="more" href="#">Zum Projekt</a>
+  </div>
+</article>
+
+<article class="project right" id="medicine-meets-media" data-tint="#E0E5E9">
+  <figure class="media">
+    <a class="ph" href="#" aria-label="Medicine meets Media ansehen" style="--h:210">
+      <span class="ph-label">Video-Loop Medicine meets Media, Platzhalter 16:9</span>
+    </a>
+  </figure>
+  <div class="p-body">
+    <p class="p-kat">Event-Technik, 2025</p>
+    <h2>Medicine meets Media</h2>
+    <p class="p-text">Die gesamte Veranstaltungstechnik der Sommertagung der Schweizerischen Gesellschaft für Rechtsmedizin.</p>
+    <dl>
+      <div><dt>Partner</dt><dd>SGRM</dd></div>
+      <div><dt>Meine Rolle</dt><dd>Technikleitung, Tonregie</dd></div>
+      <div><dt>Umfang</dt><dd>4 Räume, 31 Referierende</dd></div>
+    </dl>
+    <a class="more" href="#">Zum Projekt</a>
+  </div>
+</article>
+    <section class="weitere grid" data-tint="#E3E8E2">
+      <h2 class="block-title">Weitere Arbeiten</h2>
+      <ul><li><span class="w-title">Wahlheimat</span><span class="w-meta">Reportage, 10 Min.</span><span class="w-meta">Kamera, Ton, Schnitt</span></li>
+<li><span class="w-title">Laberlabor</span><span class="w-meta">Podcast, 5 Folgen</span><span class="w-meta">Aufnahme, Schnitt, Interviews</span></li>
+<li><span class="w-title">7 Gestaltungsgesetze</span><span class="w-meta">Illustriertes Booklet</span><span class="w-meta">Konzept, Illustration, Layout</span></li>
+<li><span class="w-title">Website für ein fiktives Unternehmen</span><span class="w-meta">Webdesign</span><span class="w-meta">Konzept, Gestaltung</span></li></ul>
+    </section>
+    <section class="about grid" id="about" data-tint="#E3E8E2">
+      <div class="portrait ph"><span class="ph-label">Porträt, Platzhalter 4:5</span></div>
+      <div class="text">
+        <h2 class="block-title">Kurz zu mir</h2>
+        <p>Ich studiere Multimedia Production an der FHGR. Am liebsten stehe ich hinter der Kamera und entwickle beim Schneiden aus einzelnen Aufnahmen eine Geschichte.</p>
+        <a class="more" href="#">Mehr über mich</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt">
+    <span>Tabea Ramisberger</span>
+    <span class="links"><a href="#">E-Mail</a><a href="#">LinkedIn</a><a href="#">Impressum</a></span>
+  </footer>
+</div>
+<script>
+// Das Farbfeld nimmt weich den Ton des Projekts an, das gerade im Bild ist – ohne harte Kanten.
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) document.body.style.setProperty('--field', en.target.dataset.tint); });
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('[data-tint]').forEach(s => io.observe(s));
+</script>
+</body>
+</html>

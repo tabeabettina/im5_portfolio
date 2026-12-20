@@ -1,0 +1,256 @@
+@font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+:root {
+  --field: #E3E8E2;        /* Startton; wechselt je Projekt weich */
+  --ink: #22302F;         /* Tusche */
+  --ink-2: #55625F;       /* Sekundärtext */
+  --line: rgba(34,48,47,.35);
+  --accent: #22302F;      /* Akzent: dunkler Ton des Projekts, das gerade im Bild ist */
+  --gap: clamp(1rem, 2.2vw, 2rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--field); color: var(--ink); font-family: "Bricolage Grotesque", system-ui, sans-serif; font-optical-sizing: auto; font-size: 1.0625rem; line-height: 1.55; transition: background-color 1.4s ease, --accent 1.4s; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body { transition: none; } }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 0 var(--gap); }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; padding: 1.4rem 0; }
+.top { align-items: center; }
+.logo { display: block; width: 3rem; color: var(--ink); }
+.logo svg { display: block; width: 100%; height: auto; }
+
+.top nav a { margin-left: 1.5rem; text-decoration: none; color: var(--ink-2); }
+.top nav a:hover { color: var(--ink); }
+
+/* Einstieg */
+.intro { padding: clamp(3rem, 10vh, 7rem) 0 clamp(3rem, 8vh, 5rem); align-items: center; }
+.intro .text { grid-column: 1 / 9; position: relative; padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3.5vw, 3rem); align-self: center; }
+/* Sucher-Ecken aus Richtung A */
+.corner { position: absolute; width: 1.6rem; height: 1.6rem; border: 0 solid var(--ink); }
+.corner.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.corner.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.corner.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.corner.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+.intro .lead { font-size: clamp(1.35rem, 2.3vw, 2.1rem); line-height: 1.22; font-weight: 450; letter-spacing: -.012em; margin: 0; max-width: 26ch; }
+.intro .who { margin: 0 0 1.6rem; color: var(--ink-2); }
+.intro .who strong { color: var(--ink); font-weight: 600; }
+.intro h1 { font-size: clamp(2.8rem, 6.4vw, 5.8rem); line-height: 1; font-weight: 700; font-stretch: 82%; letter-spacing: -.025em; margin: 0 0 1.4rem; }
+.intro .offen { margin: 0; font-size: 1.1rem; max-width: 40ch; }
+
+/* Index */
+.index { grid-column: 9 / 13; align-self: center; }
+.index h2 { font-size: 1rem; font-weight: 600; margin: 0 0 .6rem; }
+.index ol { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+.index a { display: flex; justify-content: space-between; gap: 1rem; padding: .38rem 0; text-decoration: none; border-top: 1px solid var(--line); }
+.index li:last-child a { border-bottom: 1px solid var(--line); }
+.i-title { font-weight: 500; }
+.i-kat { color: var(--ink-2); font-size: .9rem; text-align: right; }
+.index a:hover .i-title { color: var(--accent); }
+
+/* Projekte im 12er-Raster, abwechselnd links/rechts */
+.project { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); padding: clamp(4rem, 12vh, 8rem) 0; scroll-margin-top: 1rem; align-items: start; }
+.project.left .media { grid-column: 1 / 9; }
+.project.left .p-body { grid-column: 9 / 13; }
+.project.right .media { grid-column: 5 / 13; grid-row: 1; }
+.project.right .p-body { grid-column: 1 / 5; grid-row: 1; }
+.project.small.right .media { grid-column: 6 / 12; }
+.media { margin: 0; }
+.ph { display: grid; place-items: end start; aspect-ratio: 16 / 9; padding: 1rem 1.2rem; text-decoration: none;
+  background:
+    linear-gradient(135deg, hsl(var(--h) 30% 70% / .9), hsl(calc(var(--h) + 25) 28% 48% / .9)); }
+.ph { background-size: cover !important; background-position: center !important; }
+.ph[style*="url"] .ph-label { display: none; }
+.ph-label { font-size: .9rem; color: #fff; }
+
+.p-kat { margin: 0 0 .5rem; color: var(--ink-2); font-size: .95rem; }
+.p-body h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1; font-weight: 700; font-stretch: 82%; letter-spacing: -.02em; margin: 0 0 1rem; }
+.p-text { margin: 0 0 1.4rem; max-width: 32ch; }
+dl { margin: 0 0 1.6rem; }
+dl div { padding: .5rem 0; border-top: 1px solid var(--line); }
+dl div:last-child { border-bottom: 1px solid var(--line); }
+dt { font-size: .85rem; color: var(--ink-2); }
+dd { margin: 0; font-weight: 500; }
+.more { font-weight: 600; text-decoration-color: var(--accent); text-underline-offset: .3em; text-decoration-thickness: 2px; }
+.more:hover { color: var(--accent); }
+
+.block-title { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 700; font-stretch: 82%; margin: 0 0 1.2rem; }
+.weitere { padding: clamp(3rem, 8vh, 5rem) 0; }
+.weitere > * { grid-column: 1 / 13; }
+.weitere ul { list-style: none; margin: 0; padding: 0; }
+.weitere li { display: grid; grid-template-columns: 2fr 1.2fr 1.4fr; gap: var(--gap); padding: .8rem 0; border-top: 1px solid var(--line); }
+.weitere li:last-child { border-bottom: 1px solid var(--line); }
+.w-title { font-weight: 600; } .w-meta { color: var(--ink-2); }
+.about { padding: clamp(3rem, 8vh, 5rem) 0 clamp(5rem, 12vh, 8rem); align-items: end; }
+.about .portrait { grid-column: 1 / 4; aspect-ratio: 4 / 5; --h: 150; }
+.about .text { grid-column: 5 / 11; }
+.about p { font-size: 1.3rem; line-height: 1.42; max-width: 40ch; margin: 0 0 1.2rem; }
+footer { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; padding: 2rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--ink-2); }
+footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
+footer .links { display: flex; gap: 1.5rem; }
+
+
+/* Lebendiges Farbfeld: weiche Farbflecken und Lichtpunkte hinter dem Inhalt */
+@property --c1 { syntax: "<color>"; inherits: true; initial-value: #E3E8E2; }
+@property --c2 { syntax: "<color>"; inherits: true; initial-value: #E3E8E2; }
+@property --c3 { syntax: "<color>"; inherits: true; initial-value: #E3E8E2; }
+@property --c4 { syntax: "<color>"; inherits: true; initial-value: #E3E8E2; }
+@property --fieldc { syntax: "<color>"; inherits: true; initial-value: #E3E8E2; }
+body { background: transparent; transition: none; }
+.field { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--fieldc);
+  transition: --fieldc 2.6s ease, --c1 2.4s ease, --c2 2.4s ease .45s, --c3 2.4s ease .9s, --c4 2.4s ease 1.3s; }
+.blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; will-change: transform; opacity: .9; }
+.b1 { background: radial-gradient(closest-side, var(--c1), transparent); left: -20vmax; top: -25vmax; animation: drift1 11s ease-in-out infinite alternate; }
+.b2 { background: radial-gradient(closest-side, var(--c2), transparent); right: -25vmax; top: 5vh; animation: drift2 13s ease-in-out infinite alternate; }
+.b3 { background: radial-gradient(closest-side, var(--c3), transparent); left: 10vw; bottom: -35vmax; animation: drift3 15s ease-in-out infinite alternate; }
+.b4 { background: radial-gradient(closest-side, var(--c4), transparent); width: 45vmax; height: 45vmax; left: 35vw; top: 20vh; animation: drift4 9s ease-in-out infinite alternate; }
+@keyframes drift1 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(14vw, 10vh) scale(1.15); } 100% { transform: translate(4vw, 22vh) scale(.95); } }
+@keyframes drift2 { 0% { transform: translate(0,0) scale(1.05); } 50% { transform: translate(-18vw, 14vh) scale(.9); } 100% { transform: translate(-6vw, -8vh) scale(1.1); } }
+@keyframes drift3 { 0% { transform: translate(0,0) scale(.95); } 50% { transform: translate(22vw, -12vh) scale(1.1); } 100% { transform: translate(-10vw, -20vh) scale(1); } }
+@keyframes drift4 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-20vw, 18vh) scale(1.25); } 100% { transform: translate(12vw, -6vh) scale(.85); } }
+/* Lichtpunkte: klein, hell, langsam schwebend */
+.spark { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,0)); opacity: 0; animation: float var(--d) ease-in-out infinite alternate, glow var(--g) ease-in-out infinite; animation-delay: var(--dl), var(--dl); }
+@keyframes float { from { transform: translate(0,0); } to { transform: translate(var(--x), var(--y)); } }
+@keyframes glow { 0%, 100% { opacity: .15; } 50% { opacity: .7; } }
+.cursor-light { position: absolute; left: 0; top: 0; width: 34vmax; height: 34vmax; margin: -17vmax 0 0 -17vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,.42), rgba(255,255,255,0)); opacity: 0; transition: opacity 1s; }
+@media (prefers-reduced-motion: reduce) { .blob, .spark { animation: none; } .spark { opacity: .35; } .field { transition: none; } .cursor-light { display: none; } }
+
+.project h2 { color: hsl(var(--h) 40% var(--hl)); }
+
+/* Einstieg Variante B: Projektliste daneben, schmaler, nur Titel */
+.intro .text { grid-column: 1 / 8; padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.2rem, 2.5vw, 2rem); }
+.index { grid-column: 9 / 13; }
+.i-kat { display: none; }
+.index a { padding: .3rem 0; font-size: .95rem; }
+.index h2 { font-size: .9rem; font-weight: 700; }
+/* Absicherung: Einstieg und Liste berühren sich nie */
+.intro .text { min-width: 0; }
+.intro h1 { font-size: clamp(2.6rem, 5.2vw, 5.6rem); }
+.index { min-width: 0; }
+/* Kopf und Fuss kleiner */
+.top { font-size: 1rem; }
+.top nav a { margin-left: 1.5rem; }
+.logo { width: 2.1rem; }
+footer { font-size: 1rem; }
+@media (max-width: 1024px) { .top, footer { font-size: .9rem; } .logo { width: 2rem; } .top nav a { margin-left: 1.25rem; } }
+/* Tablet und Handy: Projektliste weglassen, direkt mit dem ersten Projekt starten */
+@media (max-width: 767px) {
+  .index { display: none !important; }
+  .intro .text { grid-column: 1 / -1 !important; }
+  .intro { padding-bottom: 1rem; }
+}
+.br-tablet { display: none; }
+/* Ab 768 px: Rahmen so hoch wie die Projektliste, Text darin vertikal mittig */
+@media (min-width: 768px) {
+  .intro.grid { align-items: stretch; }
+  .intro.grid .text { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+  .intro.grid .index { align-self: center; }
+  /* Rahmen eng um den Text, damit mehr Luft zur Projektliste bleibt */
+  .intro.grid .text { justify-self: start; width: fit-content; max-width: 100%; }
+}
+/* Tablet (768–1024 px): Einstieg und Projektliste nebeneinander, Liste etwas schmaler */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .intro.grid .text { grid-column: 1 / 8 !important; grid-row: 1 !important; }
+  .intro.grid .index { grid-column: 8 / 13 !important; grid-row: 1 !important; margin-top: 0 !important; display: block !important; }
+  .intro h1 { font-size: clamp(2.2rem, 5.4vw, 3.4rem); }
+  .intro .lead { font-size: 1.15rem; }
+  .index a { font-size: .88rem; }
+  .br-tablet { display: inline; }
+}
+@media (max-width: 600px) {
+  .top { font-size: .8rem; padding: .6rem 0; }
+  .top nav a { margin-left: .9rem; }
+  .logo { width: 1.8rem; }
+  footer { font-size: .8rem; flex-direction: column; gap: .5rem; }
+  footer .links { gap: 1rem; }
+}
+/* Link zu allen Projekten */
+.alle { padding: clamp(2rem, 6vh, 4rem) 0 clamp(3rem, 8vh, 5rem); }
+.alle > * { grid-column: 1 / 13; }
+.alle-link { display: inline-flex; align-items: baseline; gap: 1rem; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 700; font-stretch: 82%; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; text-decoration-color: var(--line); transition: text-decoration-color .25s ease; }
+.alle-link:hover, .alle-link:focus-visible { text-decoration-color: var(--ink); }
+.alle-link span { font-size: 1rem; font-weight: 400; font-stretch: 100%; color: var(--ink-2); }
+
+/* Dezenter Verlauf: Petrol zu gedämpftem Altrosa, statisch */
+.intro h1, .about .block-title { width: fit-content; background: linear-gradient(100deg, hsl(190 28% 24%) 10%, hsl(335 22% 36%) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Hover: Projektliste rechts */
+.index a { position: relative; transition: padding-left .25s ease, background-color .25s ease; border-radius: 2px; }
+.index a::before { content: ""; position: absolute; left: .15rem; top: 50%; width: .4rem; height: .4rem; margin-top: -.2rem; border-radius: 50%; background: hsl(var(--h) 55% 45%); transform: scale(0); transition: transform .25s ease; }
+.index a:hover, .index a:focus-visible { padding-left: .9rem; background: hsl(var(--h) 60% 88% / .55); }
+.index a:hover::before, .index a:focus-visible::before { transform: scale(1); }
+.index a:hover .i-title { color: hsl(var(--h) 40% 28%); }
+/* Hover: Weitere Arbeiten */
+.weitere li { transition: padding-left .25s ease, background-color .25s ease; }
+.weitere li:hover { padding-left: .6rem; background: rgba(255,255,255,.35); }
+@media (prefers-reduced-motion: reduce) { .index a, .index a::before, .weitere li { transition: none; } }
+
+
+/* Kopfzeile: bleibt oben stehen, mattes Glas über dem Farbfeld, schmal, erscheint beim Hochscrollen */
+html { overflow-x: clip; }
+.top { position: sticky; top: 0; z-index: 20; padding: .7rem 0; transition: transform .35s ease; }
+/* Beim Runterscrollen verschwindet die Kopfzeile, beim Hochscrollen erscheint sie wieder */
+.top.is-hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .top { transition: none; } }
+.top::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; z-index: -1;
+  background: hsl(0 0% 100% / .38); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid rgba(34,48,47,.12); }
+
+
+/* Feinschliff: Text steht mittig neben dem Bild, damit unten keine leere Fläche bleibt */
+.project { align-items: center; }
+/* Feinschliff: weniger Abstand zwischen den Projekten */
+.project { padding: clamp(2.5rem, 8vh, 5rem) 0; }
+/* Feinschliff: Titel ist selbst ein Link zum Projekt */
+.p-link { color: inherit; text-decoration: none; text-underline-offset: .14em; text-decoration-thickness: 3px; }
+.p-link:hover, .p-link:focus-visible { text-decoration-line: underline; text-decoration-color: currentColor; }
+@media (hover: none) { .p-link { text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: hsl(var(--h) 30% 50% / .6); } }
+/* Sucher-Ecken gleiten beim Hover um das Projektbild, in der Projektfarbe */
+.media { position: relative; }
+.media::after { content: ""; position: absolute; inset: -14px; pointer-events: none; opacity: 0; transform: scale(1.04);
+  transition: opacity .3s ease, transform .35s ease; --c: hsl(var(--h) 45% 32%);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 26px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) left top / 2px 26px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 26px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 2px 26px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 26px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 2px 26px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 26px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 2px 26px no-repeat; }
+.project:hover .media::after, .media:focus-within::after { opacity: 1; transform: scale(1); }
+/* Rewind: beim Hover flackert das Bild wie ein zurückspulendes VHS-Band */
+#rewind .ph { position: relative; overflow: hidden; }
+#rewind .ph::before { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; mix-blend-mode: screen;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, transparent 42%, rgba(255,255,255,.45) 50%, transparent 58%);
+  background-size: 100% 100%, 100% 260%; }
+#rewind .ph:hover { filter: saturate(1.35) hue-rotate(-6deg) contrast(1.05); }
+#rewind .ph:hover::before { opacity: 1; animation: vhs-track 3.2s steps(40) infinite; }
+#rewind .ph::after { content: ""; position: absolute; inset: 0; background: inherit; opacity: 0; pointer-events: none;
+  filter: hue-rotate(35deg) saturate(1.7) contrast(1.1); clip-path: inset(0 0 100% 0); }
+#rewind .ph:hover::after { opacity: 1; animation: vhs-tear 2.8s steps(1) infinite; }
+@keyframes vhs-tear {
+  0%   { clip-path: inset(14% 0 80% 0); transform: translateX(-7px); }
+  6%   { clip-path: inset(58% 0 36% 0); transform: translateX(5px); }
+  12%  { clip-path: inset(0 0 100% 0); transform: none; }
+  33%  { clip-path: inset(73% 0 21% 0); transform: translateX(-4px); }
+  37%  { clip-path: inset(31% 0 66% 0); transform: translateX(9px); }
+  42%  { clip-path: inset(0 0 100% 0); transform: none; }
+  68%  { clip-path: inset(85% 0 9% 0); transform: translateX(-6px); }
+  72%  { clip-path: inset(46% 0 50% 0); transform: translateX(3px); }
+  77%  { clip-path: inset(0 0 100% 0); transform: none; }
+  100% { clip-path: inset(0 0 100% 0); transform: none; } }
+@keyframes vhs-track { from { background-position: 0 0, 0 0%; } to { background-position: 0 0, 0 100%; } }
+@media (prefers-reduced-motion: reduce) { .media::after { transition: none; } #rewind .ph:hover::before, #rewind .ph:hover::after { animation: none; } }
+
+@media (max-width: 860px) {
+  .intro .text, .index, .project .media, .project .p-body, .about .portrait, .about .text { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .index { margin-top: 3rem; }
+  .p-body { margin-top: 1.5rem; }
+  .about .portrait { max-width: 14rem; margin-bottom: 1.5rem; }
+  .weitere li { grid-template-columns: 1fr; gap: .1rem; }
+}

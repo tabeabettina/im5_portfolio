@@ -1,0 +1,21 @@
+---
+// Einstieg mit Sucher-Ecken und daneben die Liste «Ausgewählte Projekte» (ab 768 px).
+import type { CollectionEntry } from 'astro:content';
+interface Props { projekte: CollectionEntry<'projekte'>[] }
+const { projekte } = Astro.props;
+---
+<section class="intro grid" data-tint="#E3E8E2">
+  <div class="text">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <h1>Hey, ich bin<br class="br-tablet"> Tabea.</h1>
+    <p class="lead">Ob durch die Linse oder auf dem Bildschirm – ich entdecke gerne neue Wege, Ideen zu gestalten.</p>
+  </div>
+  <nav class="index" aria-label="Projekt-Index">
+    <h2>Ausgewählte Projekte</h2>
+    <ol>
+      {projekte.map((p) => (
+        <li><a href={`#${p.id}`} style={`--h:${p.data.farbton}`}><span class="i-title">{p.data.titel}</span><span class="i-kat">{p.data.kategorie}</span></a></li>
+      ))}
+    </ol>
+  </nav>
+</section>
