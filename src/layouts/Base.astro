@@ -5,8 +5,8 @@ import Farbfeld from '../components/Farbfeld.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { title?: string; description?: string }
-const { title = 'Tabea Ramisberger', description = 'Portfolio von Tabea Ramisberger: Film, Livestream und Event-Technik.' } = Astro.props;
+interface Props { title?: string; description?: string; bodyClass?: string }
+const { title = 'Tabea Ramisberger', description = 'Portfolio von Tabea Ramisberger: Film, Livestream und Event-Technik.', bodyClass } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="de">
@@ -18,12 +18,24 @@ const { title = 'Tabea Ramisberger', description = 'Portfolio von Tabea Ramisber
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body>
+<body class={bodyClass}>
   <Farbfeld />
   <div class="wrap">
     <Header />
     <slot />
     <Footer />
   </div>
+  <script>
+    // Entwurf: Seiten, die noch nicht existieren, sind vorerst nicht anklickbar.
+    // Wird entfernt, sobald «Alle Projekte», «Über mich» und Impressum stehen.
+    const offen = ['/projekte/', '/ueber-mich/', '/impressum/'];
+    document.querySelectorAll('a').forEach((a) => {
+      const href = a.getAttribute('href') ?? '';
+      if (offen.includes(href) || href === '#') {
+        a.setAttribute('title', 'Seite folgt');
+        a.addEventListener('click', (e) => e.preventDefault());
+      }
+    });
+  </script>
 </body>
 </html>

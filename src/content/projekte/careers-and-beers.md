@@ -12,16 +12,16 @@ titelHelligkeit: "29.5%"
 vorschau: "/entwurf/careers-and-beers.jpg"
 ---
 
-## Ausgangslage und Ziel
+## Worum es ging
 
 Ein Networking-Event, das Studierende und Unternehmen zusammenbringt.
 
-## Mein Beitrag
+## Was ich gemacht habe
 
 Ich habe die Inszenierung des Abends mitgestaltet und war für Technik und Ton mitverantwortlich.
 
 <!-- Offen: Was heisst Inszenierung konkret (Customer Journey, Ambiente, Setdesign, Mobiliar)? -->
 
-## Ergebnis
+## Was daraus wurde
 
 <!-- Offen: 100 Studierende, 25 externe Partner -->

@@ -1,0 +1,58 @@
+/* Detailseite eines Projekts. Baut auf global.css auf (Schrift, Farben, Sucher-Ecken, Platzhalter). */
+
+.detail { --spalten: repeat(12, 1fr); display: grid; grid-template-columns: var(--spalten); column-gap: var(--gap); }
+.detail > * { grid-column: 1 / -1; }
+/* Inhalt bündig mit dem Bild: gleicher seitlicher Einzug wie der Bildrahmen, die Sucher-Ecken stehen aussen */
+.detail, .d-weiter { --einzug: clamp(.7rem, 1.4vw, 1.1rem); }
+.d-kopf, .d-text { padding-inline: var(--einzug) !important; }
+.d-eckdaten, .d-weiter { margin-inline: var(--einzug) !important; } /* Linien enden bündig mit dem Bild */
+
+/* Kopf: Kategorie, grosser Titel in der Projektfarbe, ein Satz */
+.d-kopf { padding: clamp(3rem, 9vh, 6rem) 0 clamp(2rem, 5vh, 3.5rem); }
+.d-kat { margin: 0 0 .8rem; color: var(--ink-2); }
+.d-kopf h1 { margin: 0; color: hsl(var(--h) 40% var(--hl));
+  font-size: clamp(2.2rem, 10.5vw, 8.5rem); line-height: .92; font-weight: 700; font-stretch: 82%; letter-spacing: -.03em; overflow-wrap: break-word; hyphens: manual; text-wrap: balance; }
+.d-lead { margin: 1.4rem 0 0; max-width: 34ch; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.25; font-weight: 450; letter-spacing: -.01em; }
+
+/* Hauptmedium mit Sucher-Ecken, leicht abgesetzt */
+.d-medium { margin: 0; }
+.d-rahmen { position: relative; padding: var(--einzug); }
+.d-rahmen .corner { border-color: hsl(var(--h) 40% var(--hl)); }
+.d-link { display: inline-block; margin-top: 1rem; }
+
+/* Eckdaten als Zeile; auf kleinen Bildschirmen umbrechend */
+.d-eckdaten { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); column-gap: var(--gap);
+  margin: clamp(2rem, 5vh, 3rem) 0 0; border-bottom: 1px solid var(--line); }
+.d-eckdaten div { border-top: 1px solid var(--line); padding: .7rem 0 .9rem; }
+.d-eckdaten div:last-child { border-bottom: 0; }
+
+/* Text: Zwischentitel links, Absätze rechts daneben */
+.d-text { display: grid; grid-template-columns: var(--spalten); column-gap: var(--gap); padding: clamp(3rem, 9vh, 6rem) 0 clamp(2rem, 6vh, 4rem); }
+.d-text > * { grid-column: 5 / 13; }
+.d-text h2 { grid-column: 1 / 5; margin: 0 0 2.6rem; font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.1; font-weight: 700; font-stretch: 82%; letter-spacing: -.01em; }
+.d-text p { margin: 0 0 1em; font-size: clamp(1.1rem, 1.65vw, 1.5rem); line-height: 1.5; text-wrap: pretty; } /* rund 70 Zeichen pro Zeile, keine sehr kurzen Restzeilen */
+.d-text p:has(+ h2) { margin-bottom: 2.6rem; }
+.d-text a { text-decoration-color: var(--accent); text-underline-offset: .25em; }
+
+/* Vorheriges / nächstes Projekt: nur Text, grosse Titel in der jeweiligen Projektfarbe */
+.d-weiter { display: grid; grid-template-columns: 1fr 1fr; padding: 0 0 clamp(4rem, 10vh, 7rem); border-top: 1px solid var(--line); }
+.d-nav { display: block; padding: clamp(1.8rem, 4vh, 2.6rem) 0 0; text-decoration: none; }
+.d-nav.vor { text-align: right; border-left: 1px solid var(--line); padding-left: var(--gap); }
+.d-nav.zurueck { padding-right: var(--gap); }
+.d-nav-label { display: block; margin-bottom: .5rem; font-size: .95rem; color: var(--ink-2); }
+.d-nav-titel { display: block; font-size: clamp(2rem, 4.4vw, 4rem); line-height: .95; font-weight: 700; font-stretch: 82%; letter-spacing: -.025em;
+  color: hsl(var(--h) 40% var(--hl)); text-wrap: balance; text-decoration: underline 2px transparent; text-underline-offset: .12em; transition: text-decoration-color .3s ease; }
+.d-nav:hover .d-nav-titel { text-decoration-color: currentColor; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .d-text > * { grid-column: 4 / 13; }
+  .d-text h2 { grid-column: 1 / 4; }
+}
+/* Handy: alles untereinander */
+@media (max-width: 767px) {
+  .d-text > *, .d-text h2 { grid-column: 1 / -1; }
+  .d-text h2 { margin-bottom: .6rem; }
+  .d-weiter { grid-template-columns: 1fr; }
+  .d-nav.vor { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; margin-top: 1.8rem; }
+}

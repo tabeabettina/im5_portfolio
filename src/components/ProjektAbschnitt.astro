@@ -1,8 +1,8 @@
 ---
 // Ein Projekt auf der Startseite: Bild (später Video-Loop) und Text, abwechselnd links und rechts.
 import type { CollectionEntry } from 'astro:content';
-interface Props { projekt: CollectionEntry<'projekte'>; seite: 'left' | 'right' }
-const { projekt, seite } = Astro.props;
+interface Props { projekt: CollectionEntry<'projekte'>; seite: 'left' | 'right'; naechsterFarbton: number }
+const { projekt, seite, naechsterFarbton } = Astro.props;
 const p = projekt.data;
 const h = p.farbton;
 const href = `/projekte/${projekt.id}/`;
@@ -11,9 +11,8 @@ const bild = p.vorschau ? `;background-image:url(${p.vorschau})` : '';
 <article
   class:list={['project', seite, { small: p.klein }]}
   id={projekt.id}
-  data-tint={`hsl(${h} 45% 87%)`}
-  data-accent={`hsl(${h} 55% 27%)`}
   data-hue={h}
+  data-hue-next={naechsterFarbton}
   style={`--h:${h};--hl:${p.titelHelligkeit}`}
 >
   <figure class="media">

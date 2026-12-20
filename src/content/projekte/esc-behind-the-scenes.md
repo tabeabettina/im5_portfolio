@@ -12,13 +12,13 @@ titelHelligkeit: "28.5%"
 vorschau: "/entwurf/esc-behind-the-scenes.jpg"
 ---
 
-## Ausgangslage und Ziel
+## Worum es ging
 
 Wir haben die FHGR am Eurovision Song Contest begleitet und zeigen, was hinter den Kulissen passiert.
 
 <!-- Offen: Die FHGR hat den Livestream der Eröffnungsfeier (Turquoise Carpet) übertragen -->
 
-## Mein Beitrag
+## Was ich gemacht habe
 
 <!-- Offen: spontan entstanden, Planung und Material unter Zeitdruck; Begleitung von Aufbau bis Abbau; viel Improvisation, kurzfristige Interviews, mehrere Standorte, sehr viel Material -->
 

@@ -12,18 +12,10 @@ const projekte = (await getCollection('projekte')).sort((a, b) => a.data.reihenf
   <Intro projekte={projekte} />
   <main id="projekte">
     {projekte.map((projekt, i) => (
-      <ProjektAbschnitt projekt={projekt} seite={i % 2 === 0 ? 'left' : 'right'} />
+      <ProjektAbschnitt projekt={projekt} seite={i % 2 === 0 ? 'left' : 'right'} naechsterFarbton={projekte[(i + 1) % projekte.length].data.farbton} />
     ))}
     <section class="alle grid" data-tint="#E3E8E2"><div><a class="alle-link" href="/projekte/">Alle Projekte ansehen</a></div></section>
     <KurzZuMir />
   </main>
 </Base>
 
-<script>
-  // Entwurf: Seiten, die noch nicht existieren, sind vorerst nicht anklickbar.
-  // Wird entfernt, sobald Detailseiten, «Alle Projekte» und «Über mich» stehen.
-  document.querySelectorAll('.ph, .p-link, .alle-link, .about .more, .top nav a[href="/projekte/"], footer a').forEach((a) => {
-    a.setAttribute('title', 'Seite folgt');
-    a.addEventListener('click', (e) => e.preventDefault());
-  });
-</script>

@@ -1,0 +1,71 @@
+---
+// Detailseite: wird für jede Projektdatei in src/content/projekte/ automatisch erzeugt.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import '../../styles/projekt.css';
+
+export async function getStaticPaths() {
+  const projekte = (await getCollection('projekte')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+  return projekte.map((projekt, i) => ({
+    params: { slug: projekt.id },
+    props: {
+      projekt,
+      vorher: projekte[(i - 1 + projekte.length) % projekte.length],
+      nachher: projekte[(i + 1) % projekte.length],
+    },
+  }));
+}
+
+const { projekt, vorher, nachher } = Astro.props;
+const p = projekt.data;
+const { Content } = await render(projekt);
+
+// Eckdaten: nur Angaben zeigen, die in der Projektdatei stehen
+const eckdaten = [
+  ['Partner', p.partner],
+  ['Meine Rolle', p.rolle],
+  ['Umfang', p.umfang],
+  ['Team', p.team],
+  ['Tools', p.tools?.join(', ')],
+].filter(([, wert]) => wert);
+
+const bild = (vorschau?: string) => (vorschau ? `;background-image:url(${vorschau})` : '');
+---
+<Base title={`${p.titel} – Tabea Ramisberger`} description={p.kurztext} bodyClass="seite-projekt">
+  <main class="detail" style={`--h:${p.farbton};--hl:${p.titelHelligkeit}`}>
+    <header class="d-kopf" data-hue={p.farbton} data-hue-next={p.farbton + 40}>
+      <p class="d-kat">{p.kategorie}, {p.jahr}</p>
+      <h1>{p.titel}</h1>
+      <p class="d-lead">{p.kurztext}</p>
+    </header>
+
+    <figure class="d-medium">
+      <div class="d-rahmen">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="ph" style={`--h:${p.farbton}${bild(p.vorschau)}`}>
+          <span class="ph-label">Video oder Bild {p.titel}, Platzhalter 16:9</span>
+        </div>
+      </div>
+      {p.link && <a class="more d-link" href={p.link.url} rel="noopener">{p.link.text}</a>}
+    </figure>
+
+    <dl class="d-eckdaten">
+      {eckdaten.map(([titel, wert]) => <div><dt>{titel}</dt><dd>{wert}</dd></div>)}
+    </dl>
+
+    <div class="d-text">
+      <Content />
+    </div>
+  </main>
+
+  <nav class="d-weiter" aria-label="Weitere Projekte" data-hue={nachher.data.farbton} data-hue-next={nachher.data.farbton + 40}>
+    <a class="d-nav zurueck" href={`/projekte/${vorher.id}/`} style={`--h:${vorher.data.farbton};--hl:${vorher.data.titelHelligkeit}`}>
+      <span class="d-nav-label">← Vorheriges Projekt</span>
+      <span class="d-nav-titel">{vorher.data.titel}</span>
+    </a>
+    <a class="d-nav vor" href={`/projekte/${nachher.id}/`} style={`--h:${nachher.data.farbton};--hl:${nachher.data.titelHelligkeit}`}>
+      <span class="d-nav-label">Nächstes Projekt →</span>
+      <span class="d-nav-titel">{nachher.data.titel}</span>
+    </a>
+  </nav>
+</Base>

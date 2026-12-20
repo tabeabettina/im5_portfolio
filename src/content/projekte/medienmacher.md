@@ -6,24 +6,24 @@ reihenfolge: 1
 kurztext: "Eine TV-Sendung, mit Somedia von der ersten Idee bis zur Ausstrahlung auf TV Südostschweiz entwickelt."
 partner: "Somedia"
 rolle: "Konzept, Kamera und Visuals"
-umfang: "9 Folgen, je ca. 7 Min."
+umfang: "9 Folgen"
+team: "3 Personen"
+tools: ["Premiere Pro", "After Effects"]
 farbton: 46
 titelHelligkeit: "30.0%"
 vorschau: "/entwurf/medienmacher.jpg"
 ---
 
-## Ausgangslage und Ziel
+## Worum es ging
 
-Gemeinsam mit Somedia haben wir eine TV-Sendung von der ersten Idee bis zur Ausstrahlung entwickelt.
+Gemeinsam mit Somedia haben wir eine TV-Sendung von der ersten Idee bis zur Ausstrahlung entwickelt. Sie zeigt, was die Medienmacher:innen von morgen bewegt, und richtet sich an alle, die TV Südostschweiz schauen.
 
-<!-- Offen: Ziel und Zielgruppe ausformulieren (zeigen, was die Medienmacher:innen von morgen bewegt; alle, die TV schauen) -->
+## Was ich gemacht habe
 
-## Mein Beitrag
+Ich habe das Konzept mitentwickelt und war für Kamera und Visuals verantwortlich. Dazu gehörte auch das Intro der Sendung: Bildausschnitt und Grafik habe ich gestaltet.
 
-Ich habe das Konzept mitentwickelt und war für Kamera und Visuals verantwortlich.
+## Was daraus wurde
 
-<!-- Offen: Gestaltung Intro (Bildausschnitt und Grafik); Team 3 Personen; Tools Premiere Pro, After Effects, DaVinci Resolve -->
+Die neunteilige Serie lief auf TV Südostschweiz und ist online abrufbar.
 
-## Ergebnis
-
-<!-- Offen: 9-teilige Serie auf TV Südostschweiz und online, ca. 7 Min. pro Beitrag; Link zu den Beiträgen (Rechte Somedia) -->
+<!-- Offen: Link zu den Folgen bei Somedia (oben als «link» eintragen) -->

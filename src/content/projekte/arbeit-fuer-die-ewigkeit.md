@@ -12,12 +12,12 @@ titelHelligkeit: "29.5%"
 vorschau: "/entwurf/arbeit-fuer-die-ewigkeit.jpg"
 ---
 
-## Ausgangslage und Ziel
+## Worum es ging
 
 Eine Reportage über das Handwerk der Goldschmiede.
 
 <!-- Offen: Interview mit einem ausgelernten Goldschmied und einem Vertreter des Goldschmiede-Verbands, Bern -->
 
-## Mein Beitrag
+## Was ich gemacht habe
 
 <!-- Offen: Bildausschnitt, Detailaufnahmen, Ton? -->

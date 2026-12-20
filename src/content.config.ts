@@ -15,6 +15,9 @@ const projekte = defineCollection({
     partner: z.string(),
     rolle: z.string(),
     umfang: z.string(),
+    team: z.string().optional(),      // z. B. «3 Personen»
+    tools: z.array(z.string()).optional(), // Programme, erscheinen in den Eckdaten
+    link: z.object({ text: z.string(), url: z.string().url() }).optional(), // z. B. zu den Folgen beim Sender
     farbton: z.number().min(0).max(360), // Grundton des Farbfelds (HSL-Farbton)
     titelHelligkeit: z.string(),      // Helligkeit des Titels, damit der Kontrast stimmt
     klein: z.boolean().default(false), // kleineres Bild (z. B. Rewind)

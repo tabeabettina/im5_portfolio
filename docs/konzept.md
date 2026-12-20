@@ -2,9 +2,9 @@
 
 Kurs «Interaktive Medien», FHGR · Abgabe 09.01.2027 · Ziel: fertig bis 04.01.2027
 
-Stand: Phase 5 begonnen – Astro eingerichtet, Startseite übertragen, 20.12.2026 · Repository: im5_portfolio (öffentlich, auf GitHub angelegt und lokal geklont)
+Stand: Phase 5 – Astro eingerichtet, Startseite und Detailseiten-Vorlage stehen, 20.12.2026 · Repository: im5_portfolio (öffentlich, auf GitHub angelegt und lokal geklont)
 
-Nächster Schritt: Phase 5 – Detailseiten-Vorlage (zuerst Medienmacher:innen), Seite «Alle Projekte», «Über mich», Impressum, 404, Deployment. Arbeitsweise: Claude arbeitet im lokalen Repo-Ordner (oder liefert ZIP), Tabea prüft und macht Commit/Push selbst.
+Nächster Schritt: Phase 5 – Seite «Alle Projekte», «Über mich», Impressum, 404, Deployment. Arbeitsweise: Claude arbeitet im lokalen Repo-Ordner (oder liefert ZIP), Tabea prüft und macht Commit/Push selbst.
 
 ---
 
@@ -61,6 +61,12 @@ Diese Liste wird laufend ergänzt und dient als Grundlage für das README (Learn
 | 20.12.2026 | Rückgängig: Projekte stehen auch zwischen 861 und 1349 px wieder mit Bild und Text nebeneinander. Der Text darf dort etwas höher sein als das Bild (bei 1024 px bis rund 50 px oben und unten), er bleibt vertikal mittig | Bild über die volle Breite machte die Projekte zu gross; nebeneinander wirkt ruhiger, auch wenn Text und Bild nicht bündig sind |
 | 20.12.2026 | Medicine meets Media: «gesamte» im Kurztext gestrichen | Text eine Zeile kürzer, steht weniger über das Bild hinaus |
 | 20.12.2026 | **Phase 5 gestartet: Astro 7** im Repo eingerichtet. Startseite aus v6 übertragen und in Bausteine aufgeteilt (Kopf, Fuss, Farbfeld, Einstieg, Projektabschnitt, Kurz zu mir). Jedes Projekt ist eine Markdown-Datei in `src/content/projekte/` mit Eckdaten, Farbton und Reihenfolge; daraus entstehen Startseite, Projektliste und später die Detailseite. Gestaltung (CSS) unverändert aus v6 übernommen. Reihenfolge: **Medienmacher:innen** wieder an erster Stelle, EHC Arosa an zweiter. Entwurfsbilder liegen nur lokal in `public/entwurf/` (per `.gitignore` ausgeschlossen) | Astro statt reinem HTML, weil sonst Kopf, Fuss und Farbfeld in rund 13 Dateien doppelt stünden und ein neues Projekt an vier Stellen nachgetragen werden müsste; auch mit KI weniger fehleranfällig und im Repo nachvollziehbar. `docs/phase4/startseite-v6.html` bleibt als Referenz, wird aber nicht mehr nachgeführt |
+| 20.12.2026 | Erster Commit und Push des Repos (Commit mit der Studienadresse; künftige Commits mit der GitHub-noreply-Adresse). `Claude outputs/` (Vorschaubilder aus dem Chat) per `.gitignore` ausgeschlossen | Studienadresse öffentlich ist unproblematisch, die private Adresse bleibt privat. Undo des ersten Commits in GitHub Desktop nicht möglich, Git ist nicht als Befehl installiert |
+| 20.12.2026 | **Detailseiten-Vorlage** (`src/pages/projekte/[slug].astro`, Gestaltung in `src/styles/projekt.css`): Kategorie und Jahr, sehr grosser Titel in der Projektfarbe, Kurztext; Hauptmedium 16:9 mit Sucher-Ecken in der Projektfarbe; Eckdaten als Zeile (Partner, Rolle, Umfang, optional Team und Tools); Text mit Zwischentitel links und Absätzen rechts; unten vorheriges und nächstes Projekt mit Bild. Das Farbfeld steht im Ton des Projekts und wechselt unten schon zum nächsten. Erzeugt alle 8 Seiten aus den Projektdateien. Texte Medienmacher:innen aus Tabeas Notizen ausformuliert (Entwurf) | Aufbau gemäss Abschnitt 4; Titel und Farbe tragen die Seite, Text ruhig und gut lesbar. Einblicke-Galerie und Credits folgen, sobald Material da ist |
+| 20.12.2026 | Basteln auf Rumantsch: nur die 3 Bastelvideos werden gezeigt. Medicine meets Media fand **2026** statt | Klärung offener Punkte |
+| 20.12.2026 | Detailseite überarbeitet: Titel, Eckdaten und Text schliessen links und rechts bündig mit dem Bild ab (Sucher-Ecken stehen aussen). Fliesstext grösser (rund 70 Zeichen pro Zeile) mit ausgewogenen Zeilenumbrüchen (`text-wrap: pretty`). Vorheriges/nächstes Projekt **nur als Text**: zwei grosse Titel in der jeweiligen Projektfarbe, getrennt durch eine feine Linie. Medienmacher:innen: Umfang nur «9 Folgen», Tools ohne DaVinci Resolve | Text sollte bündig mit dem Bild sein. Kein Blocksatz und kein Umbruch nach jedem Satz: Blocksatz erzeugt im Web unregelmässige Wortabstände, feste Umbrüche passen nicht auf alle Bildschirmbreiten. Navigation ohne Bilder, weil mit den geplanten Einblicke-Galerien sonst zu bildlastig (verworfen: «Als Nächstes» mit Bild, Filmstreifen aller Projekte; nach den Galerien nochmals prüfen) |
+| 20.12.2026 | Projekttext **ein zusammenhängender Text** (3–4 Sätze) statt drei Abschnitte mit Zwischentiteln; enthält weiterhin Auftraggeber, Ziel, Zielgruppe, eigene Rolle und Ergebnis. Zahlen stehen in den Eckdaten. Schriftgrösse bleibt. Zuerst bei Medienmacher:innen umgesetzt, die übrigen Projekte folgen beim Überarbeiten ihrer Texte | Andere Portfolios zeigen deutlich weniger Text; Zwischentitel für je zwei Sätze wirkten wie ein Formular. Rückgängig machen ist einfach: Zwischentitel (`## …`) in der Projektdatei wieder einfügen, die Gestaltung dafür bleibt bestehen |
+| 20.12.2026 | Rückgängig: wieder **drei Abschnitte**, aber mit persönlicheren Zwischentiteln: «Worum es ging», «Was ich gemacht habe», «Was daraus wurde» (bei allen 8 Projekten). Zwischentitel stehen in jeder Projektdatei und können pro Projekt angepasst werden | Ein Text rechts ohne Zwischentitel wirkte leer; Gliederung zeigt Arbeitgebenden auf einen Blick Ziel, eigene Rolle und Ergebnis. «Ausgangslage», «Mein Beitrag», «Ergebnis» klangen für eine öffentliche Website zu sehr nach Bewerbungsdossier (verworfen: ein Text links bündig; kurze Titel «Die Idee», «Mein Part», «Das Resultat») |
 
 ---
 
@@ -149,10 +155,10 @@ Weitere Arbeiten (ohne Detailseite):
 |---|---|---|
 | Kopf | Titel · Kategorie · Partner · Jahr · Format/Dauer · **Meine Rolle** · Team · Tools | ja |
 | Hauptmedium | Film-Player, Bild oder Video-Loop | ja |
-| Ausgangslage & Ziel | Worum ging es, für wen? (2–3 Sätze) | ja |
-| Mein Beitrag | Was habe ich konkret gemacht, welche Entscheidung war wichtig? (2–4 Sätze) | ja |
+| Worum es ging | Worum ging es, für wen? (2–3 Sätze) | ja |
+| Was ich gemacht habe | Was habe ich konkret gemacht, welche Entscheidung war wichtig? (2–4 Sätze) | ja |
+| Was daraus wurde | Ausstrahlung, Zuschauende, Gäste, Abrufe (Zahlen stehen auch in den Eckdaten) | wenn bekannt |
 | Einblicke | Setup, Making-of, Storyboard, Stills (3–6 Bilder) | optional |
-| Ergebnis | Ausstrahlung, Zuschauende, Gäste, Abrufe | wenn bekannt |
 | Credits | Team, Partner | ja bei Gruppenarbeiten |
 | Navigation | nächstes / vorheriges Projekt | ja |
 
@@ -168,7 +174,7 @@ Weitere Arbeiten (ohne Detailseite):
 - **Ausgangslage & Ziel:** Gemeinsam mit Somedia haben wir eine TV-Sendung von der ersten Idee bis zur Ausstrahlung entwickelt. [Zeigen was die Medienmacher:innen von morgen bewegt, Alle die TV schauen]
 - **Mein Beitrag:** Ich habe das Konzept mitentwickelt und war für Kamera und Visuals verantwortlich. [Gestaltung Intro bezüglich Bildausschnitt und Grafik]
 - **Ergebnis:** [Ausstrahlung einer 9 Teilige TV Serie auf TV-Südostschweiz sowie auch online, ca 7min pro Beitrag]
-- **Offen:** 3 Personen, Kamera, Premiere Pro, After Effects, Da Vinci, Veröffentlichungsrechte Somedia via Link zu den Beiträgen
+- **Offen:** 3 Personen, Kamera, Premiere Pro, After Effects, Veröffentlichungsrechte Somedia via Link zu den Beiträgen
 
 ### EHC Arosa
 - **Kategorie:** Livestream-Produktion · **Partner:** EHC Arosa, Skysports · **Jahr/Saison:** [Wintersaison 2026/2027, laufend – Zahlen so formulieren, dass sie Mitte Saison stimmen]
@@ -179,7 +185,7 @@ Weitere Arbeiten (ohne Detailseite):
 - **Offen:** Fotos vom Setup, Ausschnitt aus einem Stream, Rechte Skysports/EHC
 
 ### Basteln auf Rumantsch
-- **Kategorie:** Videoserie (3 × 5 Min.) · **Partner:** RTR · **Jahr:** [2026]
+- **Kategorie:** Videoserie (3 × 5 Min., nur diese 3 Videos werden gezeigt) · **Partner:** RTR · **Jahr:** [2026]
 - **Rolle:** Konzeption, Umsetzung, Kamera, Schnitt (im Team)
 - **Ausgangslage & Ziel:** Drei kurze Videos für RTR, die Rätoromanisch beim gemeinsamen Basteln spielerisch vermitteln. [Zielgruppe: Menschen die kein oder wenig Rätoromanisch sprechen]
 - **Mein Beitrag:** [Wie habt ihr Sprache und Basteln verbunden? -> Spielende bekamen eine Rätoromanische Bastelanleitung, lasen diese vor und mussten anhand dessen etwas Basteln.  Was war deine Aufgabe im Team? -> Setdesign, Kamera, Regie, Schnitt]
@@ -217,7 +223,7 @@ Weitere Arbeiten (ohne Detailseite):
 - **Offen:** Musikrechte -> kann verwendet werden
 
 ### Medicine meets Media
-- **Kategorie:** Event-Technik · **Partner:** SGRM · **Jahr:** [2025]
+- **Kategorie:** Event-Technik · **Partner:** SGRM · **Jahr:** 2026
 - **Rolle:** Technikverantwortliche, Tonregie
 - **Ausgangslage & Ziel:** Die Sommertagung der SGRM [Schweizerische Gesellschaft für Rechtsmedizin] technisch durchführen.
 - **Mein Beitrag:** Ich war für die gesamte Veranstaltungstechnik und die Tonregie verantwortlich. [Umfang: Räume -> 4, Referierende -> 31, Hybrid/Stream -> vor Ort]

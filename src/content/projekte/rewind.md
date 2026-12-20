@@ -13,10 +13,10 @@ klein: true
 vorschau: "/entwurf/rewind.jpg"
 ---
 
-## Ausgangslage und Ziel
+## Worum es ging
 
 Ein Intro für eine fiktive TV-Sendung.
 
-## Mein Beitrag
+## Was ich gemacht habe
 
 <!-- Offen: Inspiration 80er-Musik und analoge Medien; Tools Blender, After Effects -->
